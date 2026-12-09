@@ -5,10 +5,12 @@ What the listing needs, and the steps that only a person signed in to Figma can 
 ## Before publishing
 
 - [ ] Run the [manual QA checklist](qa-checklist.md) in Figma Desktop on a copy of a real design file.
-- [ ] Make the cover image: **1920 × 960 px**, PNG or JPG. The window screenshots in `screenshots/` are 800 × 533, too small to use as they are.
 - [ ] Optional: up to 9 more images or a video for the carousel (1920 × 960).
 
-The icon is ready: [`listing/icon-128.png`](listing/icon-128.png), 128 × 128, made from the VS Code extension's icon.
+Ready in [`listing/`](listing):
+
+- **Icon:** `icon-128.png`, 128 × 128, made from the VS Code extension's icon.
+- **Cover:** `cover-1920x960.png`, 1920 × 960, in the marketing site's style (brand mark, Rubik and Geist, the site's canvas image). The canvas shown is the shared one, drawn from a CSS project; swap in a capture from Figma if you'd rather show a Figma file.
 
 ## Listing copy
 
