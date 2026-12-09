@@ -1,0 +1,13 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "scrollbar": {
+    "thumb": {
+      "$type": "color",
+      "$value": "rgba(0,0,0,0.2)"
+    },
+    "track": {
+      "$type": "color",
+      "$value": "transparent"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": [
+      "ES2020"
+    ],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": [
+      "@figma/plugin-typings",
+      "vitest/globals"
+    ],
+    "baseUrl": ".",
+    "paths": {
+      "@varcanvas/token-model/*": [
+        "../vscode/src/*"
+      ]
+    },
+    "resolveJsonModule": true
+  },
+  "include": [
+    "src/main",
+    "src/shared",
+    "test/main",
+    "test/support",
+    "test/live",
+    "test/fixtures",
+    "vite.config.main.ts"
+  ]
+}

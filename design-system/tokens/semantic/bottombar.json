@@ -1,0 +1,17 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "bottombar": {
+    "height": {
+      "$type": "dimension",
+      "$value": "40px"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{surface.sidebar}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{outline.subtle}"
+    }
+  }
+}

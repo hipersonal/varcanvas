@@ -1,0 +1,73 @@
+/* LargeButton — mirrors Figma node 472:7084 (large-button, Default / Disabled) */
+
+.large-button {
+  display:         flex;
+  align-items:     center;
+  width:           100%;
+  gap:             var(--spacing-8);
+  padding:         var(--spacing-8);
+  border:          1px solid var(--outline-subdued);
+  border-radius:   var(--roundness-default);
+  background:      var(--surface-app);
+  box-shadow:       var(--shadow-button-elevation1);
+  font:            inherit;
+  text-align:      left;
+  cursor:          pointer;
+}
+
+.large-button:disabled {
+  opacity:         0.5;
+  cursor:          default;
+  pointer-events:  none;
+}
+
+.large-button--selected {
+  background:      var(--surface-workspace);
+  box-shadow:      inset 0px 2px 4px 0px rgba(0,0,0,0.17);
+}
+
+.large-button__badge {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  flex-shrink:     0;
+  width:           40px;
+  height:          40px;
+  border:          1px solid var(--outline-subtle);
+  font-family:     var(--font-code-small-family);
+  font-size:       var(--font-code-small-size);
+  font-weight:     var(--font-code-small-weight);
+  line-height:     var(--font-code-small-line-height);
+  color:           var(--text-secondary);
+}
+
+.large-button__body {
+  display:         flex;
+  flex-direction:  column;
+  flex:            1;
+  min-width:       0;
+  gap:             var(--spacing-2);
+}
+
+.large-button__icon {
+  display:         flex;
+  align-items:     center;
+  width:           16px;
+  height:          16px;
+}
+
+.large-button__title {
+  font-family:     var(--font-body2-bold-family);
+  font-size:       var(--font-body2-bold-size);
+  font-weight:     var(--font-body2-bold-weight);
+  line-height:     var(--font-body2-bold-line-height);
+  color:           var(--text-primary);
+}
+
+.large-button__description {
+  font-family:     var(--font-caption-family);
+  font-size:       var(--font-caption-size);
+  font-weight:     var(--font-caption-weight);
+  line-height:     var(--font-caption-line-height);
+  color:           var(--text-secondary);
+}

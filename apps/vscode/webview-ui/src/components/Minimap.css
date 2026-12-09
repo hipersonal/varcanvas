@@ -1,0 +1,60 @@
+/* Minimap — React Flow's MiniMap. It is invisible at rest, fades in while the
+   canvas moves and out 3 s after the last movement; the pin keeps it up. Colours
+   are tokens, so it follows the theme the way the cards do.
+
+   Where it sits is the canvas corner's business (graph.css): it shares the
+   bottom-right with the zoom controls and keeps its room while it is hidden, so
+   the controls above it never move when it appears. */
+
+.minimap {
+  position:        relative;
+  border-radius:   var(--minimap-radius);
+  overflow:        hidden;
+  border:          var(--border-thickness) solid var(--minimap-border);
+  background:      var(--minimap-bg);
+  opacity:         0;
+  pointer-events:  none;
+  transition:      opacity 0.25s ease;
+}
+
+.minimap.is-visible {
+  opacity:         1;
+  pointer-events:  auto;
+}
+
+/* The viewport rectangle and its dimmed surround, in tokens. */
+.minimap .react-flow__minimap {
+  --xy-minimap-mask-background-color: var(--minimap-mask);
+  --xy-minimap-mask-stroke-color:     var(--minimap-viewport-stroke);
+  --xy-minimap-mask-stroke-width:     1;
+}
+
+.minimap-pin {
+  position:        absolute;
+  top:             var(--space2-4);
+  right:           var(--space2-4);
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  width:           20px;
+  height:          20px;
+  padding:         0;
+  border:          none;
+  border-radius:   var(--space2-4);
+  background:      transparent;
+  color:           var(--btn-secondary-icon);
+  cursor:          pointer;
+}
+
+.minimap-pin:hover {
+  background:      var(--btn-secondary-bg-hover);
+  color:           var(--btn-secondary-label-active);
+}
+
+.minimap-pin[aria-pressed="true"] {
+  color:           var(--btn-label-active);
+}
+
+.minimap-pin[aria-pressed="true"] svg {
+  fill:            currentColor;
+}

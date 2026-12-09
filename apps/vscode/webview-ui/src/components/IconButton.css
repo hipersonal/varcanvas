@@ -1,0 +1,15 @@
+/* IconButton — a bare icon that acts, with no frame of its own. */
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  background: none;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  color: var(--sidebar-section-label);
+}
+.icon-btn--active {
+  color: var(--seed-primary);
+}

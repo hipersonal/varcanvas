@@ -1,0 +1,25 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "column-header": {
+    "outline": {
+      "$type": "color",
+      "$comment": "Figma columnHeader (160:2082) bottom stroke, objects/card-outline #b2b3b3.",
+      "$value": "{outline.default}"
+    },
+    "title": {
+      "$type": "color",
+      "$comment": "Figma columnHeader > columnTitle fill, primitive/neutral-800.",
+      "$value": "{shade-neutral.800}"
+    },
+    "path": {
+      "$type": "color",
+      "$comment": "Figma columnHeader > columnTarget fill, semantic/surface/action-primary.",
+      "$value": "{color.action.primary}"
+    },
+    "button-size": {
+      "$type": "dimension",
+      "$comment": "Figma columnHeader > Button | sorting / Button | More: 24px square, 16px icon.",
+      "$value": "24px"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "overlay": {
+    "scrim": { "$type": "color", "$value": "{alpha-white.500}" }
+  }
+}

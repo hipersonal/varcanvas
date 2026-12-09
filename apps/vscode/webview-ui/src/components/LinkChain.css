@@ -1,0 +1,126 @@
+/* LinkChain — a rail of dots, value at the top, the token marked, its dependents hanging off elbows.
+   Rows are one height so the rail between two dots is a fixed length. */
+
+.link-chain {
+  --link-chain-row: 24px;
+  --link-chain-dot: 10px;
+  --link-chain-indent: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space2-4);
+}
+
+.link-chain__summary {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.link-chain__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.link-chain__step {
+  position: relative;
+  height: var(--link-chain-row);
+  min-width: 0;
+}
+
+/* The rail: from each dot above the token down to the next one. */
+.link-chain__step--up::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--space2-4) + var(--link-chain-dot) / 2 - 0.5px);
+  top: calc(50% + var(--link-chain-dot) / 2);
+  height: calc(var(--link-chain-row) - var(--link-chain-dot));
+  border-left: 1px solid var(--seed-primary);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.link-chain__target {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  width: 100%;
+  height: 100%;
+  padding: 0 var(--space2-4);
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-align: left;
+  min-width: 0;
+  box-sizing: border-box;
+}
+button.link-chain__target { cursor: pointer; }
+button.link-chain__target:hover { background: var(--sidebar-active-bg); color: var(--text-primary); }
+button.link-chain__target:focus-visible { outline: 2px solid var(--seed-primary); outline-offset: -2px; }
+
+.link-chain__step--here .link-chain__target {
+  background: var(--sidebar-active-bg);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.link-chain__elbow {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  margin-right: calc(var(--spacing-8) * -0.5);
+  color: var(--outline-default);
+}
+
+.link-chain__dot {
+  width: var(--link-chain-dot);
+  height: var(--link-chain-dot);
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid var(--outline-default);
+  background: var(--surface-workspace);
+}
+.link-chain__dot > span { display: block; width: 100%; height: 100%; }
+/* The token the panel is about: ringed in the accent, as a selected card is. */
+.link-chain__dot--here { box-shadow: 0 0 0 2px var(--surface-workspace), 0 0 0 3px var(--seed-primary); }
+.link-chain__dot--missing { border-style: dashed; background: transparent; }
+
+.link-chain__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.link-chain__step--down .link-chain__name { color: inherit; }
+
+/* The value, where it is held: at the top of the chain. */
+.link-chain__value {
+  margin-left: auto;
+  flex-shrink: 0;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-label);
+  font-weight: 400;
+}
+
+.link-chain__more {
+  height: var(--link-chain-row);
+  display: flex;
+  align-items: center;
+  padding-left: calc(var(--space2-4) + var(--link-chain-indent));
+  font-size: 10px;
+  color: var(--text-label);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .link-chain__target { transition: background 0.1s, color 0.1s; }
+}

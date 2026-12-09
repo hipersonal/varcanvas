@@ -1,0 +1,60 @@
+/* NewTokenButton — the "+" that adds a token at the top or bottom of a column.
+
+   Sized from the same tokens as a Button's label (font-body2) so its height is
+   the label's line height and nothing here is a bare pixel value. The canvas
+   overlay scales the whole thing with one transform, exactly as the token cards
+   are, so border, radius, text and height all follow the zoom together. */
+
+.new-token-btn {
+  box-sizing:      border-box;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  /* Canvas px, set per column by the caller; the card width when it sets none. */
+  width:           var(--new-token-btn-width, var(--nodes-width));
+  height:          var(--font-body2-line-height);
+  padding:         0;
+  border:          var(--border-thickness) solid var(--outline-default);
+  border-radius:   var(--roundness-default);
+  background:      transparent;
+  color:           var(--text-secondary);
+  font-family:     var(--font-body2-family);
+  font-size:       var(--font-body2-size);
+  font-weight:     var(--font-body2-weight);
+  line-height:     1;
+  cursor:          pointer;
+  user-select:     none;
+  transition:      border-color 0.12s, background 0.12s, color 0.12s;
+}
+
+.new-token-btn:hover {
+  border-color:    var(--seed-primary);
+  background:      var(--surface-node-active);
+  color:           var(--seed-primary);
+}
+
+.new-token-btn:focus-visible {
+  outline:         2px solid var(--outline-selected);
+  outline-offset:  2px;
+}
+
+/* ── Canvas overlay ───────────────────────────────────────────────────
+   Drawn over the pane in screen space, not as nodes. The layer lets clicks
+   through to the pane (so empty areas still pan and zoom); each slot takes
+   them. z-index 4 matches React Flow's renderer — as a later sibling it paints
+   above the cards while the floating toolbar and panels (z5) stay above it. */
+
+.new-token-overlay {
+  position:        absolute;
+  inset:           0;
+  overflow:        hidden;
+  pointer-events:  none;
+  z-index:         4;
+}
+
+.new-token-overlay__slot {
+  position:        absolute;
+  pointer-events:  all;
+  /* The slot is placed at its screen position, then scaled by the viewport zoom. */
+  transform-origin: top left;
+}

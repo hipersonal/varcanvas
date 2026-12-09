@@ -1,0 +1,35 @@
+/* The plugin's stylesheet entry. The same layers as the VS Code webview's
+   index.css, from the same shared files, with two differences: the tokens are
+   the ones THIS build generated (.generated/tokens.css, from design-system/),
+   and nothing is fetched at run time — fonts are inlined by the build, and a
+   Community plugin that asks for no network access cannot load a web font. */
+
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* The design system switches theme with data-theme, never a `.dark` class. */
+@custom-variant dark (&:is([data-theme="dark"] *));
+
+/* Tailwind only emits the classes it finds. The shared components use some
+   (base-handle, base-node), so it has to read them. Same folder as
+   SHARED['@varcanvas/ui'] in build/shared-sources.mjs; a test keeps them equal. */
+@source "../../../vscode/webview-ui/src";
+
+@import '@varcanvas/ui/tw-theme.css';
+@import '@xyflow/react/dist/style.css';
+@import '@varcanvas/ui/base.css';
+@import '../../.generated/tokens.css';
+@import '@varcanvas/ui/graph.css';
+
+html, body, #root { height: 100%; margin: 0; }
+
+/* Compact window. Narrower than this the corner (minimap above the zoom controls) would sit on top
+   of the floating toolbar, which starts centred. A map of the canvas is of least use in a small
+   window, so only the zoom controls stay, and a toolbar that has not been dragged moves to the
+   left corner, away from them. A dragged one has `top` in its style and is left where it was put.
+   The plugin's minimum width is 480 (WINDOW_LIMITS in src/shared/protocol.ts). */
+@media (max-width: 639px) {
+  .canvas-corner .minimap { display: none; }
+  .floating-toolbar[style*="translateX"] { left: var(--minimap-gap) !important; transform: none !important; }
+}

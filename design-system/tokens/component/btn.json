@@ -1,0 +1,48 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Component tier. Colour tokens here reference the semantic tier only, never primitives. They are never themed directly: theming reaches them through the semantic tokens they reference.",
+  "btn": {
+    "primary-bg":             { "$type": "color", "$value": "{color.action.primary}" },
+    "primary-bg-hover":       { "$type": "color", "$value": "{color.action.primary-hover}" },
+    "primary-bg-active":      { "$type": "color", "$value": "{color.action.primary-hover}" },
+    "primary-border":         { "$type": "color", "$value": "{color.action.primary}" },
+    "primary-label":          { "$type": "color", "$value": "{color.on-action}" },
+    "primary-bg-disabled":    { "$type": "color", "$value": "{color.action.disabled}" },
+    "primary-label-disabled": { "$type": "color", "$value": "{color.on-action-disabled}" },
+
+    "secondary-bg":           { "$type": "color", "$value": "{color.transparent}" },
+    "secondary-label":        { "$type": "color", "$value": "{color.text.subtle}" },
+    "secondary-label-active": { "$type": "color", "$value": "{color.text.subtle-strong}" },
+    "secondary-icon":         { "$type": "color", "$value": "{color.icon.subtle}" },
+    "secondary-border":       { "$type": "color", "$value": "{color.outline.control}" },
+    "secondary-border-hover": { "$type": "color", "$value": "{outline.selected}" },
+    "secondary-bg-hover":     { "$type": "color", "$value": "{color.surface.control-hover}" },
+    "secondary-bg-pressed":     { "$type": "color", "$value": "{color.surface.pressed}" },
+    "secondary-border-pressed": { "$type": "color", "$value": "{color.outline.pressed}" },
+
+    "link-label":             { "$type": "color", "$value": "{color.text.subtle}" },
+    "link-label-hover":       { "$type": "color", "$value": "{color.text.link-active}" },
+    "label-active":           { "$type": "color", "$value": "{color.text.link-active}" },
+
+    "danger-bg":              { "$type": "color", "$value": "{color.action.danger}" },
+    "danger-bg-hover":        { "$type": "color", "$value": "{color.action.danger-hover}" },
+    "danger-text":            { "$type": "color", "$value": "{color.on-action}" },
+
+    "size-rg": {
+      "$type": "dimension",
+      "$comment": "Figma Button/button-size-rg — fixed height of every Button variant.",
+      "$value": "{space2.32}"
+    },
+    "shadow-elevation1": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0,0,0,0.17)",
+        "offsetX": "0px",
+        "offsetY": "-2px",
+        "blur": "4px",
+        "spread": "0px",
+        "inset": true
+      }
+    }
+  }
+}

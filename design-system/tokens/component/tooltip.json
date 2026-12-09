@@ -1,0 +1,15 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Tooltip and HelpTip (the circle-question-mark trigger). Component tier: references the semantic tier only. A tooltip is the same inverted surface as a toast, so it follows the toast tokens and so the theme.",
+  "tooltip": {
+    "bg":         { "$type": "color", "$value": "{toast.bg}" },
+    "text":       { "$type": "color", "$value": "{toast.text}" },
+    "border":     { "$type": "color", "$value": "{toast.border}" },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{shadow.modal}"
+    },
+    "help-icon":       { "$type": "color", "$value": "{icon.secondary}" },
+    "help-icon-hover": { "$type": "color", "$value": "{color.text.link-active}" }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "minimap": {
+    "gap": {
+      "$type": "dimension",
+      "$comment": "Distance from the pane edge. Same as the floating toolbar's edge gap.",
+      "$value": "16px"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{space2.8}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{surface.minimap}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{outline.default}"
+    },
+    "mask": {
+      "$type": "color",
+      "$comment": "Dims everything outside the viewport rectangle. Light value; dark overrides it.",
+      "$value": "{black-alpha.50}"
+    },
+    "viewport-stroke": {
+      "$type": "color",
+      "$comment": "Outline of the viewport rectangle.",
+      "$value": "{outline.selected}"
+    }
+  }
+}

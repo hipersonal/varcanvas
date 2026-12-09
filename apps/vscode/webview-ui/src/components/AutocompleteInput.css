@@ -1,0 +1,116 @@
+/* AutocompleteInput — DevTools-style completion for canvas value fields (VAR-159).
+   The ghost text is the one visible gesture; the list stays small, flush under
+   the field and still. Colours are the canvas's own tokens, so light and dark
+   follow the theme with no extra rules. */
+
+.ac-field {
+  position:    relative;
+  display:     flex;
+  flex:        1;
+  min-width:   0;
+  font:        inherit;
+}
+
+.ac-input {
+  flex:        1;
+  min-width:   0;
+  font:        inherit;
+}
+
+/* For a field whose box is drawn by the `style` on the wrapper (a modal's text field):
+   the input itself is only the text. */
+.ac-input.ac-input--plain {
+  padding:     0;
+  border:      0;
+  outline:     none;
+  background:  transparent;
+  color:       inherit;
+}
+
+/* Sits over the input, typed text invisible, only the completion shown. */
+.ac-ghost {
+  position:       absolute;
+  inset:          0;
+  display:        flex;
+  align-items:    center;
+  white-space:    pre;
+  overflow:       hidden;
+  pointer-events: none;
+  font:           inherit;
+  color:          var(--text-secondary);
+  opacity:        0.7;
+}
+
+.ac-ghost__typed {
+  visibility: hidden;
+}
+
+.ac-list {
+  position:      fixed;
+  z-index:       2100;
+  max-width:     320px;
+  margin:        0;
+  padding:       var(--space2-2) 0;
+  list-style:    none;
+  background:    var(--surface-card);
+  border:        var(--border-thickness) solid var(--outline-subdued);
+  border-radius: var(--space2-4);
+  box-shadow:    var(--shadow-node-card);
+  font-family:   'JetBrains Mono', monospace;
+  font-size:     12px;
+  line-height:   20px;
+}
+
+.ac-list__row {
+  display:     flex;
+  align-items: center;
+  gap:         var(--space2-8);
+  padding:     0 var(--space2-8);
+  color:       var(--text-primary);
+  cursor:      default;
+  white-space: nowrap;
+}
+
+.ac-list__row[aria-selected='true'] {
+  background: var(--sidebar-active-bg);
+}
+
+.ac-list__swatch {
+  width:         10px;
+  height:        10px;
+  flex-shrink:   0;
+  border-radius: 50%;
+  border:        var(--border-thickness) solid var(--outline-subdued);
+}
+
+.ac-list__insert {
+  flex:          1;
+  min-width:     0;
+  overflow:      hidden;
+  text-overflow: ellipsis;
+}
+
+/* The part already typed, in the canvas's link blue — what matched. */
+.ac-list__match {
+  color:       var(--seed-primary);
+  font-weight: 600;
+}
+
+.ac-list__hint {
+  flex-shrink:   0;
+  max-width:     40%;
+  overflow:      hidden;
+  text-overflow: ellipsis;
+  font-family:   Inter, sans-serif;
+  font-size:     11px;
+  color:         var(--text-secondary);
+}
+
+/* Inside a composite row the field takes the row's own type. */
+.ac-field > .ac-input.nopan {
+  padding:    0;
+  border:     none;
+  background: transparent;
+  color:      inherit;
+  outline:    none;
+}

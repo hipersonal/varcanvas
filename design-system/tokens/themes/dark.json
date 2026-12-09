@@ -1,0 +1,410 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "seed": {
+    "primary": {
+      "$type": "color",
+      "$value": "{shade-brand.50}"
+    }
+  },
+  "outline": {
+    "default": {
+      "$type": "color",
+      "$value": "{shade-neutral.700}"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{shade-neutral.900}"
+    },
+    "subdued": {
+      "$type": "color",
+      "$value": "{shade-neutral.800}"
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "{shade-brand.100}"
+    },
+    "connector": {
+      "$type": "color",
+      "$value": "{shade-neutral.700}"
+    },
+    "connector-selected": {
+      "$type": "color",
+      "$value": "{shade-brand.50}"
+    }
+  },
+  "shadow": {
+    "default": {
+      "$type": "color",
+      "$value": "{shade-neutral.700}"
+    }
+  },
+  "border": {
+    "sample": {
+      "$type": "color",
+      "$value": "{shade-neutral.400}"
+    }
+  },
+  "transparent": {
+    "10-light": {
+      "$type": "color",
+      "$value": "{black-alpha.300}"
+    }
+  },
+  "overlay": {
+    "scrim": {
+      "$type": "color",
+      "$value": "{black-alpha.300}"
+    }
+  },
+  "surface": {
+    "app": {
+      "$type": "color",
+      "$value": "{shade-neutral.900}"
+    },
+    "workspace": {
+      "$type": "color",
+      "$value": "{shade-neutral.1000}"
+    },
+    "col": {
+      "$type": "color",
+      "$value": "{shade-neutral.900}"
+    },
+    "col-header": {
+      "$type": "color",
+      "$value": "{shade-neutral.900}"
+    },
+    "row-header": {
+      "$type": "color",
+      "$value": "{shade-neutral.1000}"
+    },
+    "card": {
+      "$type": "color",
+      "$value": "{shade-neutral.800}"
+    },
+    "group": {
+      "$type": "color",
+      "$value": "{black-alpha.50}"
+    },
+    "group-hover": {
+      "$type": "color",
+      "$value": "{shade-neutral.800}"
+    },
+    "node-active": {
+      "$type": "color",
+      "$value": "{shade-neutral.900}"
+    },
+    "sidebar": {
+      "$type": "color",
+      "$value": "{shade-neutral.900}"
+    },
+    "toolbar": {
+      "$type": "color",
+      "$value": "{shade-neutral.900}"
+    },
+    "minimap": {
+      "$type": "color",
+      "$value": "{shade-neutral.900}"
+    }
+  },
+  "text": {
+    "primary": {
+      "$type": "color",
+      "$value": "{shade-neutral.0}"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{shade-neutral.150}"
+    },
+    "label": {
+      "$type": "color",
+      "$value": "{shade-neutral.250}"
+    },
+    "group": {
+      "$type": "color",
+      "$value": "{shade-neutral.300}"
+    },
+    "active": {
+      "$type": "color",
+      "$value": "{shade-brand.700}"
+    },
+    "code": {
+      "$type": "color",
+      "$value": "{shade-brick.300}"
+    },
+    "disabled": {
+      "$type": "color",
+      "$value": "{shade-neutral.650}"
+    }
+  },
+  "node-card": {
+    "bg": {
+      "$type": "color",
+      "$value": "rgba(43, 43, 43, 0.85)"
+    },
+    "bg-selected": {
+      "$type": "color",
+      "$value": "rgba(69, 69, 69, 0.92)"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "#4f4f4f"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": {
+        "color": "{black-alpha.300}",
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "2px",
+        "spread": "0px"
+      }
+    },
+    "shadow-selected": {
+      "$type": "shadow",
+      "$value": {
+        "color": "{black-alpha.800}",
+        "offsetX": "0px",
+        "offsetY": "8px",
+        "blur": "8px",
+        "spread": "0px"
+      }
+    }
+  },
+  "node-name": {
+    "color": {
+      "$type": "color",
+      "$value": "{shade-neutral.100}"
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "{shade-brand.50}"
+    }
+  },
+  "node-value": {
+    "color": {
+      "$type": "color",
+      "$value": "{shade-neutral.300}"
+    }
+  },
+  "node-swatch": {
+    "border": {
+      "$type": "color",
+      "$value": "rgba(255, 255, 255, 0.15)"
+    }
+  },
+  "handle": {
+    "source-bg": {
+      "$type": "color",
+      "$value": "{shade-brand.50}"
+    },
+    "source-border": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.4)"
+    },
+    "target-bg": {
+      "$type": "color",
+      "$value": "{shade-brand.50}"
+    },
+    "target-border": {
+      "$type": "color",
+      "$value": "rgba(0, 0, 0, 0.4)"
+    },
+    "source-bg-idle": {
+      "$type": "color",
+      "$value": "{shade-neutral.500}"
+    },
+    "target-bg-idle": {
+      "$type": "color",
+      "$value": "{shade-neutral.800}"
+    },
+    "target-border-idle": {
+      "$type": "color",
+      "$value": "{shade-neutral.600}"
+    }
+  },
+  "header": {
+    "bg": {
+      "$type": "color",
+      "$value": "{shade-neutral.900}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{shade-neutral.100}"
+    },
+    "text-muted": {
+      "$type": "color",
+      "$value": "{shade-neutral.300}"
+    },
+    "search-bg": {
+      "$type": "color",
+      "$value": "{shade-neutral.900}"
+    }
+  },
+  "column-header": {
+    "outline": {
+      "$type": "color",
+      "$comment": "Figma Dark mode, objects/card-outline #4c4d4d.",
+      "$value": "{shade-neutral.750}"
+    },
+    "title": {
+      "$type": "color",
+      "$comment": "Figma has no dark value (the fill is a primitive); mirrors neutral-800 across the ramp.",
+      "$value": "{shade-neutral.150}"
+    },
+    "path": {
+      "$type": "color",
+      "$comment": "action-primary is a fill, too dark as text on the dark canvas; the link-active blue instead.",
+      "$value": "{shade-brand.100}"
+    }
+  },
+  "toolbar": {
+    "outline": {
+      "$type": "color",
+      "$comment": "Figma Dark mode, objects/card-outline #4c4d4d.",
+      "$value": "{shade-neutral.750}"
+    },
+    "switch-bg": {
+      "$type": "color",
+      "$comment": "Figma Dark mode, semantic/surface/surface-subdued #383839.",
+      "$value": "{shade-neutral.850}"
+    },
+    "switch-knob": {
+      "$type": "color",
+      "$comment": "Figma Dark mode, semantic/surface/surface-level3 #000000.",
+      "$value": "{shade-neutral.1000}"
+    }
+  },
+  "statusbar": {
+    "bg": {
+      "$type": "color",
+      "$value": "{shade-brand.500}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "text-muted": {
+      "$type": "color",
+      "$value": "rgba(255, 255, 255, 0.75)"
+    }
+  },
+  "sidebar": {
+    "active-bg": {
+      "$type": "color",
+      "$value": "rgba(115,181,255,0.12)"
+    },
+    "active-color": {
+      "$type": "color",
+      "$value": "{shade-brand.50}"
+    },
+    "active-border": {
+      "$type": "color",
+      "$value": "{shade-brand.50}"
+    },
+    "inactive-color": {
+      "$type": "color",
+      "$value": "{shade-neutral.300}"
+    },
+    "section-label": {
+      "$type": "color",
+      "$value": "rgba(226, 232, 240, 0.5)"
+    }
+  },
+  "scrollbar": {
+    "thumb": {
+      "$type": "color",
+      "$value": "rgba(255, 255, 255, 0.18)"
+    }
+  },
+  "bottombar": {
+    "bg": {
+      "$type": "color",
+      "$value": "{shade-neutral.900}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{shade-neutral.900}"
+    }
+  },
+  "toast": {
+    "border": {
+      "$type": "color",
+      "$value": "{shade-neutral.900}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{shade-neutral.100}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "rgba(30, 37, 44, 0.97)"
+    }
+  },
+  "color": {
+    "inactive": {
+      "$type": "color",
+      "$comment": "Figma Dark mode, semantic/color-inactive = neutral-750 #4c4d4d.",
+      "$value": "{shade-neutral.750}"
+    },
+    "text": {
+      "subtle": {
+        "$type": "color",
+        "$comment": "Figma Dark mode, button/secondary-label #f0f0f0. 11.92:1 on surface.app.",
+        "$value": "{shade-neutral.50}"
+      },
+      "subtle-strong": {
+        "$type": "color",
+        "$comment": "On dark the base subtle text already clears AA on the control-hover fill (7.44:1), so no darkening step.",
+        "$value": "{shade-neutral.50}"
+      },
+      "link-active": {
+        "$type": "color",
+        "$comment": "Figma Dark mode, text/text-link #9dc6fb. 7.70:1.",
+        "$value": "{shade-brand.100}"
+      }
+    },
+    "icon": {
+      "subtle": {
+        "$type": "color",
+        "$comment": "Figma Dark mode, button/secondary-icon #bcbdbd.",
+        "$value": "{shade-neutral.250}"
+      }
+    },
+    "outline": {
+      "control": {
+        "$type": "color",
+        "$comment": "Figma Dark mode, button/secondary-hover #4c4d4d.",
+        "$value": "{shade-neutral.750}"
+      }
+    },
+    "surface": {
+      "control-hover": {
+        "$type": "color",
+        "$comment": "Figma Dark mode, Secondary Active fill #4c4d4d.",
+        "$value": "{color-brand-alpha.50}"
+      },
+      "pressed": {
+        "$type": "color",
+        "$comment": "Pressed control fill on dark: deep brand tint, with color.text.link-active (brand-100) on it.",
+        "$value": "{shade-brand.900}"
+      }
+    }
+  },
+  "minimap": {
+    "mask": {
+      "$type": "color",
+      "$value": "#ffffff1f"
+    }
+  },
+  "new-token": {},
+  "edge": {
+    "import-stroke": {
+      "$type": "color",
+      "$value": "{shade-brick.300}"
+    },
+    "import-stroke-hover": {
+      "$type": "color",
+      "$value": "{shade-brick.200}"
+    }
+  }
+}

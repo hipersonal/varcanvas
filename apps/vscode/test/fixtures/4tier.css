@@ -1,0 +1,10 @@
+/* 4-tier fixture: level 0 → 1 → 2 → 3 */
+:root {
+  --base-hue: #1a73e8;
+
+  --color-primary: var(--base-hue);
+
+  --token-action: var(--color-primary);
+
+  --btn-bg: var(--token-action);
+}

@@ -1,0 +1,156 @@
+/* Button — mirrors Figma node 42:126 (Button)
+   Variant axes:  Type = Primary | Secondary | Link
+                  State = Default | Active | Pressed | Disabled
+                  (Pressed is styled for Secondary only; Error is not built yet)
+
+   Figma's "Active" variant is tokenised with -hover names (primary-background-hover,
+   secondary-hover), so it is applied here to both :hover and :active.
+
+   Primary is deliberately theme-invariant: --btn-primary-* resolve through the
+   theme-invariant semantic tokens color.action.* and color.on-action*, so the
+   brand call-to-action keeps one fill in light and dark. */
+
+.btn {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  gap:             var(--spacing-8);
+  height:          var(--btn-size-rg);
+  font-family:     var(--font-body2-family);
+  font-size:       var(--font-body2-size);
+  font-weight:     var(--font-body2-weight);
+  line-height:     var(--font-body2-line-height);
+  white-space:     nowrap;
+  cursor:          pointer;
+  border:          none;
+  background:      transparent;
+  transition:      background 0.12s, border-color 0.12s, color 0.12s, opacity 0.12s;
+  flex-shrink:     0;
+}
+
+/* Figma pads 8px on all four sides, but the fixed 32px height clips the vertical
+   padding — horizontal padding plus centring reproduces the rendered variant. */
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity:         0.5;
+  cursor:          default;
+  pointer-events:  none;
+}
+
+.btn:focus-visible {
+  outline:         2px solid var(--outline-selected);
+  outline-offset:  2px;
+}
+
+/* Icons — Figma: 16px box (size-icon-small), 1.5 stroke (icon-thickness),
+   stroke colour tracks the variant's label. */
+
+.btn__icon {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  flex-shrink:     0;
+  width:           var(--icon-size-sm);
+  height:          var(--icon-size-sm);
+}
+
+.btn__icon > svg {
+  width:           100%;
+  height:          100%;
+  stroke-width:    var(--icon-thickness);
+}
+
+/* ── Primary ──────────────────────────────────────────────────────── */
+
+.btn--primary {
+  padding:         0 var(--spacing-8);
+  border-radius:   var(--roundness-default);
+  background:      var(--btn-primary-bg);
+  color:           var(--btn-primary-label);
+}
+
+.btn--primary:not(:disabled):hover,
+.btn--primary:not(:disabled):active {
+  background:      var(--btn-primary-bg-hover);
+}
+
+/* Primary carries its disabled state in the fill and label tokens, so the base
+   0.5 dim is redundant here — and actively harmful: multiplying fill and label
+   toward the same backdrop pushes contrast below AA. Undimmed, the disabled
+   pair (#4c4d4d on #c6c7c7) reads 5.01:1 in both themes.
+   Must stay after the .btn:disabled rule — equal specificity, order decides. */
+
+.btn--primary:disabled,
+.btn--primary[aria-disabled='true'] {
+  opacity:         1;
+  background:      var(--btn-primary-bg-disabled);
+  color:           var(--btn-primary-label-disabled);
+}
+
+/* ── Secondary ────────────────────────────────────────────────────── */
+
+.btn--secondary {
+  padding:         0 var(--spacing-8);
+  border-radius:   var(--roundness-default);
+  border:          var(--border-thickness) solid var(--btn-secondary-border);
+  background:      var(--btn-secondary-bg);
+  color:           var(--btn-secondary-label);
+}
+
+.btn--secondary .btn__icon {
+  color:           var(--btn-secondary-icon);
+}
+
+.btn--secondary:not(:disabled):hover,
+.btn--secondary:not(:disabled):active {
+  background:      var(--btn-secondary-bg-hover);
+  color:           var(--btn-secondary-label-active);
+}
+
+/* Pressed — a toggled-on control (Figma State=Pressed): tinted fill, brand
+   border, brand label and icon. Kept under hover too, so a pressed button does
+   not fall back to the grey hover fill. Must stay after the hover rule above:
+   equal specificity, order decides. */
+
+.btn--secondary[aria-pressed='true'],
+.btn--secondary[aria-pressed='true']:not(:disabled):hover,
+.btn--secondary[aria-pressed='true']:not(:disabled):active {
+  background:      var(--btn-secondary-bg-pressed);
+  border-color:    var(--btn-secondary-border-pressed);
+  color:           var(--btn-label-active);
+}
+
+.btn--secondary[aria-pressed='true'] .btn__icon {
+  color:           var(--btn-label-active);
+}
+
+/* ── Link ─────────────────────────────────────────────────────────── */
+
+.btn--link {
+  padding:         0;
+  border-radius:   var(--space2-2);
+  color:           var(--btn-link-label);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.btn--link .btn__icon {
+  color:           var(--btn-secondary-icon);
+}
+
+.btn--link:not(:disabled):hover,
+.btn--link:not(:disabled):active {
+  color:           var(--btn-label-active);
+}
+
+/* ── Icon-only ────────────────────────────────────────────────────── */
+
+/* Figma: a 32px square with 8px around the 16px icon, the border drawn inside
+   that box. Here the border adds to the width, so a fixed square width with no
+   horizontal padding reproduces it. */
+
+.btn.btn--icon-only {
+  width:           var(--btn-size-rg);
+  padding:         0;
+}

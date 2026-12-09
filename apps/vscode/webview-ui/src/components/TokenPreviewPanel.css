@@ -1,0 +1,39 @@
+/* The panel's member rows: delete and unlink appear at the end of the row under the
+   pointer, or when a button in it has keyboard focus. They stay in the row's layout
+   while hidden, so the value beside them doesn't shift when they appear. */
+.preview-member__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space2-4);
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.12s ease-out;
+}
+.preview-member:hover .preview-member__actions,
+.preview-member:focus-within .preview-member__actions {
+  opacity: 1;
+}
+
+.icon-btn.preview-member__btn {
+  color: var(--set-member-action-icon);
+}
+.icon-btn.preview-member__btn:hover {
+  background: var(--set-member-action-bg-hover);
+  color: var(--set-member-action-icon-hover);
+}
+.icon-btn.preview-member__btn--delete:hover {
+  color: var(--set-member-delete-icon-hover);
+}
+.icon-btn.preview-member__btn:focus-visible {
+  outline: 2px solid var(--seed-primary);
+  outline-offset: 1px;
+}
+
+.preview-member__icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-member__actions { transition: none; }
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "color": {
+    "inactive": {
+      "$type": "color",
+      "$comment": "Figma tokenator/semantic/color-inactive — surface of a disabled, filled control. Theme-aware.",
+      "$value": "{shade-neutral.200}"
+    },
+    "transparent": {
+      "$type": "color",
+      "$comment": "CSS keyword, kept in the semantic tier so component tokens never carry raw values.",
+      "$value": "transparent"
+    },
+    "action": {
+      "primary": {
+        "$type": "color",
+        "$comment": "Figma semantic/surface/action-primary. THEME-INVARIANT by design — never override in themes/. The brand call-to-action keeps one fill in light and dark. shade-brand.600 rather than Figma's 500 so white text clears AA (5.35:1).",
+        "$value": "{shade-brand.600}"
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$comment": "Figma semantic/surface/action-primary-hover. THEME-INVARIANT. 8.3:1 against color.on-action.",
+        "$value": "{shade-brand.700}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$comment": "Disabled fill for a filled action. THEME-INVARIANT, unlike color.inactive, so a disabled primary does not change surface between themes.",
+        "$value": "{shade-neutral.200}"
+      },
+      "danger": {
+        "$type": "color",
+        "$comment": "Destructive action fill. THEME-INVARIANT.",
+        "$value": "{shade-red.500}"
+      },
+      "danger-hover": {
+        "$type": "color",
+        "$comment": "THEME-INVARIANT.",
+        "$value": "{shade-red.700}"
+      },
+      "create": {
+        "$type": "color",
+        "$comment": "Affirmative action fill: adds something (the bridge button on a connector). THEME-INVARIANT. shade-green.600 so white text clears AA.",
+        "$value": "{shade-green.600}"
+      },
+      "create-hover": {
+        "$type": "color",
+        "$comment": "THEME-INVARIANT.",
+        "$value": "{shade-green.700}"
+      }
+    },
+    "on-action": {
+      "$type": "color",
+      "$comment": "Figma semantic/on-color-active — text and icons on an action fill. THEME-INVARIANT, pairs with color.action.*.",
+      "$value": "{shade-neutral.0}"
+    },
+    "on-action-disabled": {
+      "$type": "color",
+      "$comment": "Text on color.action.disabled. THEME-INVARIANT. 5.01:1.",
+      "$value": "{shade-neutral.750}"
+    },
+    "text": {
+      "subtle": {
+        "$type": "color",
+        "$comment": "Low-emphasis control text (Figma button/secondary-label). Theme-aware. Light 6.95:1 on surface.app.",
+        "$value": "{shade-neutral.700}"
+      },
+      "subtle-strong": {
+        "$type": "color",
+        "$comment": "color.text.subtle on a control-hover fill. One step darker on light, because #565757 on #c6c7c7 is only 4.28:1; this reads 5.01:1. Theme-aware.",
+        "$value": "{shade-neutral.750}"
+      },
+      "link-active": {
+        "$type": "color",
+        "$comment": "Figma semantic/text/text-link. Theme-aware. Light 7.42:1 on surface.app.",
+        "$value": "{shade-brand.700}"
+      }
+    },
+    "icon": {
+      "subtle": {
+        "$type": "color",
+        "$comment": "Low-emphasis control icon (Figma button/secondary-icon). Theme-aware.",
+        "$value": "{shade-neutral.700}"
+      }
+    },
+    "outline": {
+      "control": {
+        "$type": "color",
+        "$comment": "Outline of an unfilled control (Figma button/secondary-hover). Theme-aware.",
+        "$value": "{outline.default}"
+      },
+      "pressed": {
+        "$type": "color",
+        "$comment": "Outline of a pressed (toggled-on) control (Figma Button State=Pressed, brand-300 #4e9afd). Reads on both themes, so it is not overridden.",
+        "$value": "{shade-brand.300}"
+      }
+    },
+    "surface": {
+      "control-hover": {
+        "$type": "color",
+        "$comment": "Fill of an unfilled control on hover/active. Theme-aware.",
+        "$value": "{shade-neutral.250}"
+      },
+      "pressed": {
+        "$type": "color",
+        "$comment": "Fill of a pressed (toggled-on) control (Figma Button State=Pressed, brand-50 #d2e6ff). A literal because the code brand ramp has no step this light. Theme-aware: dark uses a deep brand tint.",
+        "$value": "#d2e6ff"
+      }
+    }
+  }
+}

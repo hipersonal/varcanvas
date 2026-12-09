@@ -1,0 +1,34 @@
+/* Global stylesheet entry point — the ONLY place framework/library CSS should
+   be imported from. Do not import stylesheets from App.tsx/KitchenSink.tsx or
+   any file they import: @xyflow/react's own docs call this out explicitly for
+   ordering reasons (its stylesheet must load after Tailwind's), and keeping a
+   single entry point avoids the load order depending on the JS module graph. */
+
+/* 1. Tailwind — theme + utilities only. Preflight is intentionally omitted:
+      its base-layer reset (margins, headings, lists, etc.) would otherwise
+      clobber every hand-rolled component here (Sidebar, Header, Modal, ...),
+      none of which were built expecting a CSS reset. The empty "base" entry
+      below still has to be declared so the layer order is fixed regardless
+      of import order. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* This app switches theme via a `data-theme="dark"` attribute (tokens.css,
+   KitchenSink.tsx), never a `.dark` class — repoint Tailwind's `dark:`
+   variant (used by base-handle.tsx) at that convention instead of shadcn's
+   default, or it would simply never activate. */
+@custom-variant dark (&:is([data-theme="dark"] *));
+
+/* 2. shadcn/@xyflow/react component tokens, bridged onto this project's own
+      design tokens (defined below) instead of Tailwind's default palette. */
+@import './tw-theme.css';
+
+/* 3. React Flow's stylesheet — must load after the Tailwind import above,
+      per @xyflow/react's own Tailwind v4 integration guidance. */
+@import '@xyflow/react/dist/style.css';
+
+/* 4. This project's own generated tokens + hand-authored styles. */
+@import './base.css';
+@import './tokens.css';
+@import './graph.css';

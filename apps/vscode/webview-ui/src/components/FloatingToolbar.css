@@ -1,0 +1,82 @@
+/* FloatingToolbar — mirrors Figma ta-header-filter-toolbar (node 568:9821):
+   48px pill, 12px side padding, 8px gap, 16px radius. The two stacked drop shadows
+   appear only while the bar is being dragged: at rest it sits flat on the canvas, and
+   the shadow lifts it off while it is held.
+
+   The host fills the container but lets every pointer event through, so the canvas
+   underneath stays usable; only the bar itself takes them. */
+
+.floating-toolbar-host {
+  position:        absolute;
+  inset:           0;
+  z-index:         5;
+  pointer-events:  none;
+}
+
+.floating-toolbar {
+  position:        absolute;
+  display:         flex;
+  align-items:     center;
+  gap:             var(--spacing-8);
+  box-sizing:      border-box;
+  height:          var(--toolbar-height);
+  padding:         0 var(--toolbar-padding-x);
+  background:      var(--toolbar-bg);
+  border-radius:   var(--toolbar-radius);
+  border-style:    solid;
+  border-color:    var(--outline-subdued);
+  border-width:    var(--border-thickness);
+  box-shadow:      none;
+  transition:      box-shadow 0.15s ease;
+  user-select:     none;
+  pointer-events:  auto;
+}
+
+.floating-toolbar--dragging {
+  box-shadow:      var(--shadow-toolbar);
+}
+
+/* Grip — Figma draws a 16px icon; the hit area is the full height of the bar so it is
+   easy to grab. touch-action keeps a touch drag from scrolling the page. */
+
+.floating-toolbar__grip {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  align-self:      stretch;
+  flex-shrink:     0;
+  width:           16px;
+  color:           var(--btn-secondary-icon);
+  cursor:          grab;
+  touch-action:    none;
+}
+
+.floating-toolbar--dragging .floating-toolbar__grip {
+  cursor:          grabbing;
+}
+
+.floating-toolbar__grip:focus-visible {
+  outline:         2px solid var(--outline-selected);
+  outline-offset:  2px;
+  border-radius:   var(--roundness-default);
+}
+
+/* Separator — Figma's is a 24px line in a zero-width box, so it adds no width to the
+   bar (the bar is 192px wide with all five items). */
+
+.floating-toolbar__separator {
+  position:        relative;
+  flex-shrink:     0;
+  width:           0;
+  height:          24px;
+}
+
+.floating-toolbar__separator::before {
+  content:         '';
+  position:        absolute;
+  top:             0;
+  bottom:          0;
+  left:            0;
+  width:           var(--border-thickness);
+  background:      var(--toolbar-outline);
+}

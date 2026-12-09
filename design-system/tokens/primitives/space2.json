@@ -1,0 +1,37 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "space2": {
+    "1": {
+      "$type": "dimension",
+      "$value": "1px"
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "2px"
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": "64px"
+    },
+    "128": {
+      "$type": "dimension",
+      "$value": "128px"
+    }
+  }
+}

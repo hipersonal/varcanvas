@@ -1,0 +1,26 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "The two buttons that appear on a connector under the pointer. Component tier: references the semantic tier only, so it is themed through it.",
+  "edge-btn": {
+    "create-bg": {
+      "$type": "color",
+      "$value": "{color.action.create}"
+    },
+    "create-bg-hover": {
+      "$type": "color",
+      "$value": "{color.action.create-hover}"
+    },
+    "create-icon": {
+      "$type": "color",
+      "$value": "{color.on-action}"
+    },
+    "delete-bg-hover": {
+      "$type": "color",
+      "$value": "{color.action.danger-hover}"
+    },
+    "delete-icon-hover": {
+      "$type": "color",
+      "$value": "{color.on-action}"
+    }
+  }
+}

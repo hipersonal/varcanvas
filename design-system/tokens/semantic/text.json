@@ -1,0 +1,72 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "text": {
+    "primary": {
+      "$type": "color",
+      "$value": "{shade-neutral.950}"
+    },
+    "group": {
+      "$type": "color",
+      "$value": "#4b5563"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "#6b7280"
+    },
+    "label": {
+      "$type": "color",
+      "$value": "#9ca3af"
+    },
+    "active": {
+      "$type": "color",
+      "$value": "{shade-brand.300}"
+    },
+    "code": {
+      "$type": "color",
+      "$value": "{shade-brick.700}",
+      "$description": "Value text inside composite parameter rows (Figma tokenator/semantic/text/code dark)."
+    },
+    "disabled": {
+      "$type": "color",
+      "$comment": "Text of something that is there but does not apply right now, e.g. the mode a filter leaves out. Theme-aware.",
+      "$value": "{shade-neutral.500}"
+    }
+  },
+  "icon": {
+    "primary": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{text.secondary}"
+    },
+    "stroke": {
+      "$type": "number",
+      "$value": 2
+    },
+    "thickness": {
+      "$type": "number",
+      "$comment": "Figma tokenator/primitive/icon-thickness — SVG stroke-width inside Button. Distinct from icon.stroke (2), which the rest of the app still uses.",
+      "$value": 1.5
+    },
+    "size-lg": {
+      "$type": "dimension",
+      "$value": "{space2.64}"
+    },
+    "size-md": {
+      "$type": "dimension",
+      "$value": "{space2.32}"
+    },
+    "size-sm": {
+      "$type": "dimension",
+      "$value": "{space2.16}"
+    }
+  },
+  "size": {
+    "cta-xs": {
+      "$type": "dimension",
+      "$value": "{spacing.21}"
+    }
+  }
+}

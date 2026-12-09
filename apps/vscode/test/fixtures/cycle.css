@@ -1,0 +1,8 @@
+/* Cycle test: A→B→A should not hang and should assign finite levels */
+:root {
+  --cycle-a: var(--cycle-b);
+  --cycle-b: var(--cycle-a);
+
+  --normal: #ff0000;
+  --normal-ref: var(--normal);
+}

@@ -1,0 +1,15 @@
+{
+  "name": "var(anvas",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] },
+  "capabilities": [],
+  "permissions": [],
+  "menu": [
+    { "name": "Open canvas", "command": "open" },
+    { "name": "Reset window size", "command": "reset-size" }
+  ]
+}

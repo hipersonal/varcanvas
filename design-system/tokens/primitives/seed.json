@@ -1,0 +1,23 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "seed": {
+    "danger": {
+      "$type": "color",
+      "$value": "#db0a0a"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "#006eff"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "#0ac574"
+    },
+    "neutral": {
+      "$type": "color",
+      "$value": "#a3a3a3"
+    }
+  },
+  "shade-brand": {
+  }
+}

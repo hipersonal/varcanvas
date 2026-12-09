@@ -1,0 +1,20 @@
+.DS_Store
+# Compiled output: extension host (tsc), webview bundle, packaged extension, generated token CSS
+apps/vscode/out/
+*.vsix
+.varcanvas-build/
+
+*storybook.log
+storybook-static
+.DS_Store
+
+# Dependencies, builds and local tooling
+node_modules/
+dist/
+.generated/
+.claude/
+.env*
+*.log
+
+# Local release notes
+RELEASE-HANDOVER.md

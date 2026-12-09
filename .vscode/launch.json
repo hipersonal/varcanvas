@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run var(anvas",
+      "type": "extensionHost",
+      "request": "launch",
+      "preLaunchTask": "compile",
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}/apps/vscode", "${workspaceFolder}"],
+      "outFiles": ["${workspaceFolder}/apps/vscode/out/**/*.js"]
+    }
+  ]
+}

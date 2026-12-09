@@ -1,0 +1,81 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "edge": {
+    "stroke-default": {
+      "$type": "color",
+      "$value": "{outline.connector}"
+    },
+    "import-stroke": {
+      "$type": "color",
+      "$comment": "VAR-172: the @import chain between file groups. Brick, so it never reads as a token reference.",
+      "$value": "{shade-brick.500}"
+    },
+    "stroke-selected": {
+      "$type": "color",
+      "$value": "{outline.connector-selected}"
+    },
+    "stroke-width-default": {
+      "$type": "dimension",
+      "$value": "{spacing.2}"
+    },
+    "stroke-width-selected": {
+      "$type": "dimension",
+      "$value": "{spacing.3}"
+    },
+    "stroke-dasharray-default": {
+      "$type": "string",
+      "$value": "4 0"
+    },
+    "import-stroke-hover": {
+      "$type": "color",
+      "$value": "{shade-brick.600}"
+    },
+    "import-dasharray": {
+      "$type": "string",
+      "$comment": "A chain of beads: round caps on near-zero dashes.",
+      "$value": "0.1 5"
+    },
+    "stroke-dasharray-inherited": {
+      "$type": "string",
+      "$comment": "A value a token takes on in a variant it declares nothing in: it reads the source's value there through its base declaration.",
+      "$value": "3 4"
+    },
+    "stroke-loop": {
+      "$type": "color",
+      "$comment": "A converter on a loop: what it writes feeds its own input. Shown, not refused.",
+      "$value": "{color.action.danger}"
+    }
+  },
+  "handle": {
+    "target-border": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "source-bg": {
+      "$type": "color",
+      "$value": "#004db3"
+    },
+    "target-bg": {
+      "$type": "color",
+      "$value": "{color.action.primary}"
+    },
+    "source-border": {
+      "$type": "color",
+      "$value": "{color.action.primary}"
+    },
+    "source-bg-idle": {
+      "$type": "color",
+      "$comment": "Figma Connector Type=Trailing: an output with nothing attached. The connected look is handle.source-bg.",
+      "$value": "{shade-neutral.400}"
+    },
+    "target-bg-idle": {
+      "$type": "color",
+      "$comment": "Figma Connector Type=Leading: an input with nothing attached. The connected look is handle.target-bg.",
+      "$value": "{shade-neutral.25}"
+    },
+    "target-border-idle": {
+      "$type": "color",
+      "$value": "{shade-neutral.300}"
+    }
+  }
+}

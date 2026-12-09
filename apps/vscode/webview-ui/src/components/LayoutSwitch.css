@@ -1,0 +1,65 @@
+/* LayoutSwitch — mirrors the Figma switch (56×32): pill radius, 8px padding, 8px gap
+   between the two 16px icons, a 24px knob 4px in from the edge. The Figma border is
+   drawn inside the box, so here the padding is 7px + the 1px border. */
+
+.layout-switch {
+  position:        relative;
+  display:         flex;
+  align-items:     center;
+  gap:             var(--spacing-8);
+  box-sizing:      border-box;
+  flex-shrink:     0;
+  width:           56px;
+  height:          32px;
+  padding:         0 7px;
+  border:          var(--border-thickness) solid var(--toolbar-outline);
+  border-radius:   56px;
+  background:      var(--toolbar-switch-bg);
+}
+
+.layout-switch__knob {
+  position:        absolute;
+  top:             3px;
+  left:            3px;
+  width:           24px;
+  height:          24px;
+  border-radius:   50%;
+  background:      var(--toolbar-switch-knob);
+  transition:      transform 0.15s;
+}
+
+.layout-switch[data-value='free'] .layout-switch__knob {
+  transform:       translateX(24px);
+}
+
+.layout-switch__option {
+  position:        relative;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  width:           16px;
+  height:          16px;
+  padding:         0;
+  border:          none;
+  background:      none;
+  color:           var(--btn-secondary-icon);
+  cursor:          pointer;
+}
+
+.layout-switch__option:focus-visible {
+  outline:         2px solid var(--outline-selected);
+  outline-offset:  2px;
+}
+
+/* Disabled — dimmed like a disabled Button (opacity 0.5). The options ignore the
+   pointer so the tooltip on the wrapper still shows. */
+
+.layout-switch--disabled {
+  opacity:         0.5;
+  cursor:          default;
+}
+
+.layout-switch--disabled .layout-switch__option {
+  pointer-events:  none;
+  cursor:          default;
+}

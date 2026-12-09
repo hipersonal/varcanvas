@@ -1,0 +1,160 @@
+/* FileGroupNode — what an Explicit column draws around the cards of one file
+   (Figma: file-group-container, file-group-header-expanded / -collapsed, Comps).
+   Expanded it is a recessed panel behind the cards, with the label row at its top;
+   folded it is a single card that stands for the cards it hides. Colours are the
+   --file-group-* component tokens, and the folded card follows the node card. */
+
+.file-group {
+  position:        relative;
+  box-sizing:      border-box;
+  width:           100%;
+  height:          100%;
+  padding:         var(--space2-8);
+  font-family:     var(--font-body2-family);
+  color:           var(--file-group-label);
+}
+
+/* ── Expanded: the panel ─────────────────────────────────────────────────── */
+
+.file-group--expanded {
+  border:          1px solid var(--file-group-panel-border);
+  border-radius:   var(--roundness-default);
+  background:      var(--file-group-panel-bg);
+  box-shadow:      var(--file-group-panel-shadow);
+  transition:      background 0.12s;
+}
+
+/* Hovering anywhere in the group, its cards included: the tint only, no change of size. */
+.file-group--expanded.file-group--hovered {
+  background:      var(--file-group-panel-bg-hover);
+}
+
+/* ── Folded: a card ──────────────────────────────────────────────────────── */
+
+.file-group--collapsed {
+  border:          1px solid var(--file-group-card-border);
+  border-radius:   var(--roundness-default);
+  background:      var(--file-group-card-bg);
+  box-shadow:      var(--file-group-card-shadow);
+  backdrop-filter: blur(10px);
+}
+
+.file-group--collapsed.file-group--hovered {
+  background:      var(--file-group-panel-bg-hover);
+}
+
+/* The mark for "many": a second bracket under the card, fading out, as if a stack. */
+.file-group__stack {
+  position:        absolute;
+  left:            1px;
+  right:           1px;
+  top:             100%;
+  height:          var(--space2-8);
+  border:          1px solid var(--file-group-panel-border);
+  border-top:      none;
+  border-radius:   0 0 var(--roundness-default) var(--roundness-default);
+  background:      linear-gradient(to bottom, var(--file-group-card-bg), transparent);
+  opacity:         0.8;
+  pointer-events:  none;
+}
+
+/* ── On an @import chain (VAR-172) ─────────────────────────────────────────
+   While the chains are shown, a bracket a line is drawn to takes the line's own
+   colour on its outline, so the two read as one thing. Only the colour changes:
+   the width stays, so nothing shifts. */
+
+.file-group--expanded,
+.file-group--collapsed,
+.file-group__stack {
+  transition:      background 0.12s, border-color 0.12s;
+}
+
+.file-group--chained,
+.file-group--chained .file-group__stack {
+  border-color:    var(--edge-import-stroke);
+}
+
+/* ── Label row ───────────────────────────────────────────────────────────── */
+
+.file-group__row {
+  display:         flex;
+  align-items:     center;
+  gap:             var(--space2-4);
+  height:          18px;
+  min-width:       0;
+}
+
+.file-group--collapsed .file-group__row {
+  height:          100%;
+}
+
+.file-group__chevron {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  flex-shrink:     0;
+  width:           18px;
+  height:          18px;
+  padding:         0;
+  border:          none;
+  border-radius:   2px;
+  background:      none;
+  color:           var(--file-group-chevron);
+  cursor:          pointer;
+}
+
+.file-group__chevron:focus-visible,
+.file-group__path:focus-visible {
+  outline:         2px solid var(--outline-selected);
+  outline-offset:  1px;
+}
+
+/* The path and the counters sit together; the path gives way to them when the card is narrow. */
+.file-group__path {
+  flex:            0 1 auto;
+  min-width:       0;
+  padding:         0;
+  border:          none;
+  background:      none;
+  color:           inherit;
+  font-family:     var(--font-code-small-family);
+  font-size:       var(--font-code-small-size);
+  font-weight:     var(--font-code-small-weight);
+  line-height:     var(--font-code-small-line-height);
+  text-align:      left;
+  white-space:     nowrap;
+  overflow:        hidden;
+  text-overflow:   ellipsis;
+  cursor:          pointer;
+}
+
+/* Sets that span files: the label says so, in italics, to invite consolidating them. */
+.file-group__path--multiple {
+  font-style:      italic;
+}
+
+.file-group__counter {
+  flex-shrink:     0;
+  font-size:       var(--font-overline-size);
+  font-weight:     var(--font-overline-weight);
+  line-height:     var(--font-overline-line-height);
+  white-space:     nowrap;
+}
+
+.file-group__counter strong {
+  font-weight:     700;
+}
+
+/* Figma import-conflict: a danger-coloured 16px mark. Shown when the file's @import chain conflicts (VAR-172). */
+.file-group__conflict {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  flex-shrink:     0;
+  width:           16px;
+  height:          16px;
+  margin-left:     auto;
+  border:          1px solid var(--file-group-conflict);
+  border-radius:   2px;
+  color:           var(--file-group-conflict);
+}

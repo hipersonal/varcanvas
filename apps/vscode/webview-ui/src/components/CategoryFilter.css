@@ -1,0 +1,89 @@
+/* CategoryFilter — Figma "SidebarBtn | CategoryFilter" (nav-filters, node 78:880).
+   A 32px row: an elbow (children only), a 16px icon, a label. Active tints the
+   row and takes the sidebar's accent edge; Disabled is shown but dead. */
+
+.category-filter {
+  position: relative;
+  width: 100%;
+  height: 32px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  padding: var(--space2-4) var(--spacing-8);
+  border: none;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--sidebar-inactive-color);
+  font-family: Inter, sans-serif;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.1s, color 0.1s;
+}
+
+.category-filter--active {
+  background: var(--sidebar-active-bg);
+  color: var(--sidebar-active-color);
+  border-left-color: var(--sidebar-active-border);
+}
+
+.category-filter--disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.category-filter:focus-visible {
+  outline: 2px solid var(--outline-selected);
+  outline-offset: -2px;
+}
+
+.category-filter__elbow {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--outline-default);
+}
+
+.category-filter__icon {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.category-filter__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.category-filter--active .category-filter__label {
+  font-weight: 600;
+}
+
+/* How many there are in the category: a badge at the end of the row. */
+.category-filter__count {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* The collapsed sidebar: the icon and the count side by side, from the left, and nothing else.
+   The label is the tooltip, the elbow has no parent row to point at. */
+.category-filter--compact {
+  justify-content: flex-start;
+  gap: var(--spacing-5);
+  padding-inline: var(--space2-4);
+}
+.category-filter--compact .category-filter__label,
+.category-filter--compact .category-filter__elbow {
+  display: none;
+}
+.category-filter--compact .category-filter__count {
+  margin-left: 0;
+}

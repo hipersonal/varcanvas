@@ -1,0 +1,57 @@
+# What a pull request has to pass: the same commands as the README's
+# "Build from source", so any failure can be reproduced locally.
+#
+# Actions are pinned to a commit, not a tag: a tag can be moved after the fact.
+# When bumping one, change the SHA and the version comment together.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build and test · ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            apps/vscode/webview-ui/package-lock.json
+            apps/figma-plugin/package-lock.json
+
+      - name: Install
+        run: npm run setup
+
+      - name: Build
+        run: |
+          npm run compile
+          npm run build-webview
+          npm run build:figma
+
+      - name: Typecheck (Figma plugin)
+        run: npm run typecheck:figma
+
+      - name: Test
+        run: npm test

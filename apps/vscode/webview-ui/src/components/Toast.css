@@ -1,0 +1,103 @@
+/* Toast — bottom-floating, non-blocking notification (TOK-22) */
+
+.toast-root {
+  position:        fixed;
+  bottom:          calc(var(--statusbar-height) + 12px);
+  left:            50%;
+  transform:       translateX(-50%);
+  z-index:         2000;
+  display:         flex;
+  flex-direction:  column;
+  align-items:     center;
+  gap:             8px;
+  pointer-events:  none;
+}
+
+.toast {
+  display:         flex;
+  align-items:     center;
+  gap:             10px;
+  padding:         10px 14px;
+  border-radius:   6px;
+  border:          1px solid var(--toast-border);
+  background:      var(--toast-bg);
+  color:           var(--toast-text);
+  font-family:     Inter, sans-serif;
+  font-size:       12px;
+  line-height:     1.4;
+  box-shadow:      0 4px 12px rgba(0,0,0,0.18);
+  max-width:       480px;
+  pointer-events:  all;
+  animation:       toast-in 0.15s ease;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+.toast--info    { --toast-accent: var(--seed-primary); }
+.toast--success { --toast-accent: #22c55e; }
+.toast--warning { --toast-accent: #f59e0b; }
+.toast--error   { --toast-accent: #ef4444; }
+
+.toast__stripe {
+  width:        3px;
+  align-self:   stretch;
+  border-radius: 2px;
+  background:   var(--toast-accent);
+  flex-shrink:  0;
+}
+
+.toast__body {
+  flex:         1;
+  min-width:    0;
+}
+
+.toast__message { margin: 0; }
+
+.toast__actions {
+  display:      flex;
+  align-items:  center;
+  gap:          6px;
+  flex-shrink:  0;
+  margin-left:  4px;
+}
+
+.toast__btn {
+  font-family:  Inter, sans-serif;
+  font-size:    11px;
+  font-weight:  500;
+  border:       none;
+  border-radius: 4px;
+  padding:      3px 8px;
+  cursor:       pointer;
+  white-space:  nowrap;
+  transition:   opacity 0.1s;
+}
+.toast__btn:hover { opacity: 0.8; }
+
+.toast__btn--primary {
+  background: var(--toast-accent);
+  color:      #fff;
+}
+.toast__btn--secondary {
+  background: transparent;
+  color:      var(--toast-text);
+  border:     1px solid var(--toast-border);
+}
+
+.toast__close {
+  background:  none;
+  border:      none;
+  cursor:      pointer;
+  color:       var(--toast-text);
+  opacity:     0.5;
+  padding:     0;
+  display:     flex;
+  align-items: center;
+  flex-shrink: 0;
+  line-height: 0;
+  transition:  opacity 0.1s;
+}
+.toast__close:hover { opacity: 1; }

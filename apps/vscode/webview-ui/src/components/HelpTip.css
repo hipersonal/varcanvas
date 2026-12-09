@@ -1,0 +1,25 @@
+/* HelpTip — the circle-question-mark that opens a Tooltip beside a control. */
+
+.help-tip {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  flex-shrink:     0;
+  padding:         var(--space2-2);
+  border:          none;
+  border-radius:   50%;
+  background:      none;
+  color:           var(--tooltip-help-icon);
+  cursor:          help;
+  transition:      color 0.12s;
+}
+
+.help-tip:hover,
+.help-tip[aria-describedby] {
+  color:           var(--tooltip-help-icon-hover);
+}
+
+.help-tip:focus-visible {
+  outline:         2px solid var(--outline-selected);
+  outline-offset:  1px;
+}

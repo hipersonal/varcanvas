@@ -1,0 +1,14 @@
+/* Bridges the Tailwind theme keys used by the shadcn-installed @xyflow/react
+   components (base-node.tsx, base-handle.tsx) onto this project's own
+   CSS-variable design tokens (tokens.css) instead of shadcn's default
+   oklch grayscale palette. `inline` so each key re-resolves the referenced
+   token live rather than being captured once at parse time — the same
+   reason shadcn's own generated theme block uses it. */
+@theme inline {
+  --color-card:              var(--node-card-bg);
+  --color-card-foreground:   var(--node-name-color);
+  --color-border:            var(--node-card-border);
+  --color-muted-foreground:  var(--outline-selected);
+  --color-secondary:         var(--node-card-bg-selected);
+  --color-ring:              var(--outline-selected);
+}

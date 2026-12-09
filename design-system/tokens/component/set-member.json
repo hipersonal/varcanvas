@@ -1,0 +1,42 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "A member row of a set card: the steps of a ramp, or the light and dark values of a mode pair. Component tier: references the semantic tier only.",
+  "set-member": {
+    "label-disabled": {
+      "$type": "color",
+      "$comment": "The step or mode name of a member a filter leaves out.",
+      "$value": "{text.disabled}"
+    },
+    "value-disabled": {
+      "$type": "color",
+      "$value": "{text.disabled}"
+    },
+    "chip-border-disabled": {
+      "$type": "color",
+      "$comment": "The mode chip of a left-out member keeps its shape but drops its fill.",
+      "$value": "{outline.default}"
+    },
+    "swatch-opacity-disabled": {
+      "$type": "number",
+      "$value": "{opacity.disabled}"
+    },
+    "action-icon": {
+      "$type": "color",
+      "$comment": "The delete and unlink buttons on a member row in the panel, at rest.",
+      "$value": "{icon.secondary}"
+    },
+    "action-icon-hover": {
+      "$type": "color",
+      "$value": "{icon.primary}"
+    },
+    "action-bg-hover": {
+      "$type": "color",
+      "$value": "{color.surface.control-hover}"
+    },
+    "delete-icon-hover": {
+      "$type": "color",
+      "$comment": "Delete says what it does before it is pressed.",
+      "$value": "{color.action.danger}"
+    }
+  }
+}

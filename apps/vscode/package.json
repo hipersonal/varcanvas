@@ -1,0 +1,118 @@
+{
+  "name": "varcanvas",
+  "publisher": "hipersonal",
+  "displayName": "var(anvas",
+  "description": "CSS design token variable mapper with tree graph visualization",
+  "version": "0.9.91",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hipersonal/varcanvas.git",
+    "directory": "apps/vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/hipersonal/varcanvas/issues"
+  },
+  "homepage": "https://github.com/hipersonal/varcanvas#readme",
+  "icon": "icon.png",
+  "pricing": "Free",
+  "keywords": [
+    "design tokens",
+    "design system",
+    "css variables",
+    "dtcg",
+    "style dictionary"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "varcanvas.open",
+        "title": "var(anvas: Open Token Graph",
+        "icon": "$(graph-line)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "varcanvas.open",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "var(anvas",
+      "properties": {
+        "varcanvas.tokens.builds": {
+          "type": "array",
+          "default": [],
+          "markdownDescription": "Explicit Style Dictionary builds, overriding the static config scan. Each entry: `{ id, source, include, transformGroup, transforms, prefix, selector }`. One build per theme.",
+          "items": {
+            "type": "object"
+          }
+        },
+        "varcanvas.tokens.source": {
+          "type": "array",
+          "default": [],
+          "markdownDescription": "Globs for DTCG token JSON files, relative to the workspace root. Used when no Style Dictionary config could be scanned.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "varcanvas.tokens.transforms": {
+          "type": "array",
+          "default": [],
+          "markdownDescription": "Style Dictionary transform names used to compile token names and values. Defaults to `attribute/cti` + `name/kebab` plus the CSS shorthand transforms.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "varcanvas.tokens.prefix": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Style Dictionary `prefix` applied to every generated custom-property name."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "package": "npm version patch --no-git-tag-version && npm run compile && npm run build-webview && node scripts/package-vsix.mjs",
+    "install:cursor": "npm run package && /Applications/Cursor.app/Contents/Resources/app/bin/cursor --install-extension varcanvas.vsix --force",
+    "install:code": "npm run package && '/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code' --install-extension varcanvas.vsix --force",
+    "install:all": "npm run package && /Applications/Cursor.app/Contents/Resources/app/bin/cursor --install-extension varcanvas.vsix --force && '/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code' --install-extension varcanvas.vsix --force",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "build-webview": "cd webview-ui && npm run tokens:build && npm run build",
+    "watch-webview": "cd webview-ui && npm run watch",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/culori": "^4.0.1",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.9.1",
+    "jsdom": "^29.1.1",
+    "typescript": "^5.4.0",
+    "vitest": "^4.1.7"
+  },
+  "dependencies": {
+    "culori": "^4.0.2",
+    "jsonc-parser": "^3.3.1",
+    "postcss": "^8.4.38",
+    "style-dictionary": "^5.5.0"
+  }
+}

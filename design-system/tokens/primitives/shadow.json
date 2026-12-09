@@ -1,0 +1,67 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "shadow": {
+    "button-elevation1": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0,0,0,0.17)",
+        "offsetX": "0px",
+        "offsetY": "-2px",
+        "blur": "4px",
+        "spread": "0px",
+        "inset": true
+      },
+      "$description": "Large button default state (Figma: button-elevation1 inner shadow)"
+    },
+    "toolbar": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "rgba(0,0,0,0.3)",
+          "offsetX": "0px",
+          "offsetY": "2px",
+          "blur": "3px",
+          "spread": "0px"
+        },
+        {
+          "color": "rgba(0,0,0,0.15)",
+          "offsetX": "0px",
+          "offsetY": "6px",
+          "blur": "10px",
+          "spread": "4px"
+        }
+      ],
+      "$description": "Floating toolbar (Figma: ta-header-filter-toolbar, two stacked drop shadows)"
+    },
+    "node-card-selected": {
+      "$type": "shadow",
+      "$value": {
+        "color": "hsla(215, 12%, 28%, 0.16)",
+        "offsetX": "0px",
+        "offsetY": "8px",
+        "blur": "8px",
+        "spread": "0px"
+      }
+    },
+    "modal": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(64,71,81,0.16)",
+        "offsetX": "0px",
+        "offsetY": "8px",
+        "blur": "8px",
+        "spread": "0px"
+      }
+    },
+    "node-card": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0,0,0,0.05)",
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "2px",
+        "spread": "0px"
+      }
+    }
+  }
+}

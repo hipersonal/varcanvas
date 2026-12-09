@@ -1,0 +1,18 @@
+# Source files — compiled output is in out/
+src/
+webview-ui/
+
+# Dev tooling
+launch.sh
+tsconfig.json
+*.zip
+*.vsix
+
+# Production dependencies (postcss) must ship inside the VSIX.
+
+# Not needed at run time: dependency examples, source maps and type declarations.
+node_modules/style-dictionary/examples/**
+**/*.map
+**/*.d.ts
+**/*.d.mts
+**/*.d.cts

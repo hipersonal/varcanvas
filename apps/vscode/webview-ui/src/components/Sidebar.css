@@ -1,0 +1,66 @@
+/* Sidebar — the width follows the drag, and eases when it is the toggle button that
+   moves it. A drag turns the easing off (GripHandle sets .is-resizing on the body),
+   or the edge would lag behind the pointer. */
+
+.sidebar {
+  transition: width 0.16s ease;
+}
+body.is-resizing .sidebar {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar { transition: none; }
+}
+
+/* A label with a control at its end keeps the control on the right edge. */
+.sidebar__label--action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* The strip: no room for a name, so the label row is the control alone, or, with none, a hairline.
+   Everything in the strip starts at the same left edge: the rows' icons sit 10px in (the list's 4px,
+   the row's 2px accent edge, its 4px padding), and the button's own 2px padding is taken off here. */
+.sidebar__label--collapsed {
+  display: flex;
+  justify-content: flex-start;
+  padding: var(--spacing-8) 0 var(--spacing-8) calc(var(--space2-4) + 2px + var(--space2-4) - 2px);
+  flex-shrink: 0;
+}
+.sidebar__label--collapsed:empty {
+  padding: 0;
+  margin: var(--spacing-8) var(--spacing-8);
+  border-top: var(--border-thickness) solid var(--outline-subdued);
+}
+
+/* FILES title row: fold button, name, and — once folded — how many files are selected. */
+.sidebar__files-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space2-4);
+  margin-left: calc(var(--space2-4) * -1);
+}
+.sidebar__files-count {
+  margin-left: auto;
+}
+
+/* The files, in the strip: the icon above the count of those selected. */
+.sidebar__files-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space2-4);
+  padding: var(--spacing-8) 0 var(--spacing-16) calc(var(--space2-4) + 2px + var(--space2-4));
+  flex-shrink: 0;
+  color: var(--sidebar-inactive-color);
+  border-top: var(--border-thickness) solid var(--outline-subdued);
+}
+
+/* The strip has no room for a scrollbar, and a short window still scrolls it: by wheel or touch. */
+.sidebar[data-collapsed] .sidebar__scroll {
+  scrollbar-width: none;
+}
+.sidebar[data-collapsed] .sidebar__scroll::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,10 @@
+/* 2-tier fixture: primitives (level 0) → semantic (level 1) */
+:root {
+  --color-blue: #005ccc;
+  --color-white: #ffffff;
+  --space-4: 4px;
+
+  --brand-primary: var(--color-blue);
+  --text-on-primary: var(--color-white);
+  --gap-sm: var(--space-4);
+}

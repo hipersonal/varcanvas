@@ -1,0 +1,61 @@
+/* Tooltip — a pointing bubble on any of the four sides of what it describes.
+   Rendered in a portal (inside the themed root, so the tokens follow the theme)
+   and placed in JS: see utils/tooltipPosition.ts. Colours are the --tooltip-*
+   component tokens, which follow the toast surface. */
+
+.tooltip-anchor {
+  display:         inline-flex;
+}
+
+.tooltip {
+  position:        fixed;
+  z-index:         2200;            /* above menus (2001), toasts (2000) and modals (1000) */
+  box-sizing:      border-box;
+  width:           max-content;     /* its own width, however close to the viewport edge it is placed */
+  max-width:       240px;
+  padding:         var(--space2-4) var(--space2-8);
+  border:          1px solid var(--tooltip-border);
+  border-radius:   var(--roundness-default);
+  background:      var(--tooltip-bg);
+  color:           var(--tooltip-text);
+  box-shadow:      var(--tooltip-shadow);
+  font-family:     var(--font-overline-family);
+  font-size:       var(--font-overline-size);
+  font-weight:     var(--font-overline-weight);
+  line-height:     var(--font-overline-line-height);
+  overflow-wrap:   break-word;
+  animation:       tooltip-in 0.12s ease;
+}
+
+/* The pointer crosses the gap to the tooltip without it closing (the bubble stays
+   open while hovered, so its content can be selected or followed). */
+.tooltip::before {
+  content:         '';
+  position:        absolute;
+  inset:           calc(-1 * var(--space2-8));
+}
+
+@keyframes tooltip-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* The arrow is a rotated square showing its two outer borders; --tooltip-arrow is
+   where along the edge it points, set from the placement. */
+.tooltip__arrow {
+  position:        absolute;
+  box-sizing:      border-box;
+  width:           var(--space2-8);
+  height:          var(--space2-8);
+  background:      var(--tooltip-bg);
+  transform:       rotate(45deg);
+}
+
+.tooltip--top    .tooltip__arrow { bottom: -5px; left: calc(var(--tooltip-arrow) - 5px); border-right: 1px solid var(--tooltip-border); border-bottom: 1px solid var(--tooltip-border); }
+.tooltip--bottom .tooltip__arrow { top:    -5px; left: calc(var(--tooltip-arrow) - 5px); border-left:  1px solid var(--tooltip-border); border-top:    1px solid var(--tooltip-border); }
+.tooltip--left   .tooltip__arrow { right:  -5px; top:  calc(var(--tooltip-arrow) - 5px); border-top:   1px solid var(--tooltip-border); border-right:  1px solid var(--tooltip-border); }
+.tooltip--right  .tooltip__arrow { left:   -5px; top:  calc(var(--tooltip-arrow) - 5px); border-left:  1px solid var(--tooltip-border); border-bottom: 1px solid var(--tooltip-border); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip { animation: none; }
+}

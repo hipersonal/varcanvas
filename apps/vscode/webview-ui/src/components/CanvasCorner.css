@@ -1,0 +1,38 @@
+/* CanvasCorner — the zoom controls in a row above the minimap, bottom-right of
+   the pane. One container stacks them, so the controls need no knowledge of the
+   minimap's size, and both keep their room while hidden: zooming brings the
+   corner up, and the controls must not move from under the pointer. The container
+   sits above the floating toolbar so both stay reachable if the bar is dragged
+   underneath them. */
+
+.canvas-corner {
+  position:        absolute;
+  right:           var(--minimap-gap);
+  bottom:          var(--minimap-gap);
+  z-index:         6;
+  display:         flex;
+  flex-direction:  column;
+  align-items:     flex-end;
+  gap:             var(--space2-8);
+  /* Only what is drawn takes the pointer; the rest of the corner is canvas. */
+  pointer-events:  none;
+}
+
+/* xyflow lays its controls out as a panel; the corner owns the position, and
+   the controls follow the minimap's shown / hidden state. */
+.canvas-corner .react-flow__controls {
+  position:        static;
+  margin:          0;
+  opacity:         0;
+  visibility:      hidden;
+  pointer-events:  none;
+  /* Hidden for assistive tech and the tab order only once the fade has finished. */
+  transition:      opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.canvas-corner.is-visible .react-flow__controls {
+  opacity:         1;
+  visibility:      visible;
+  pointer-events:  auto;
+  transition:      opacity 0.25s ease, visibility 0s;
+}

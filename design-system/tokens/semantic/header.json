@@ -1,0 +1,25 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "header": {
+    "height": {
+      "$type": "dimension",
+      "$value": "44px"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{shade-neutral.950}"
+    },
+    "text-muted": {
+      "$type": "color",
+      "$value": "#6b7280"
+    },
+    "search-bg": {
+      "$type": "color",
+      "$value": "{surface.workspace-level}"
+    }
+  }
+}

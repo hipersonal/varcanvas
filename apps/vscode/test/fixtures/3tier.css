@@ -1,0 +1,11 @@
+/* 3-tier fixture: primitives (0) → semantic (1) → component (2) */
+:root {
+  --color-blue: #005ccc;
+  --space-4: 4px;
+
+  --brand-primary: var(--color-blue);
+  --gap-sm: var(--space-4);
+
+  --btn-bg: var(--brand-primary);
+  --btn-padding: var(--gap-sm);
+}

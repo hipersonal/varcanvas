@@ -1,0 +1,28 @@
+{
+  "name": "varcanvas-monorepo",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "!apps/figma-plugin",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "npm ci && npm ci --prefix apps/vscode/webview-ui && npm ci --prefix apps/figma-plugin",
+    "compile": "npm run compile --workspace=apps/vscode",
+    "watch": "npm run watch --workspace=apps/vscode",
+    "build-webview": "npm run build-webview --workspace=apps/vscode",
+    "watch-webview": "npm run watch-webview --workspace=apps/vscode",
+    "package": "npm run package --workspace=apps/vscode",
+    "install:all": "npm run install:all --workspace=apps/vscode",
+    "install:cursor": "npm run install:cursor --workspace=apps/vscode",
+    "install:code": "npm run install:code --workspace=apps/vscode",
+    "test": "npm test --workspaces --if-present && npm test --prefix apps/vscode/webview-ui && npm run test:figma",
+    "dev:figma": "npm run dev --prefix apps/figma-plugin",
+    "build:figma": "npm run build --prefix apps/figma-plugin",
+    "typecheck:figma": "npm run typecheck --prefix apps/figma-plugin",
+    "test:figma": "npm test --prefix apps/figma-plugin"
+  }
+}

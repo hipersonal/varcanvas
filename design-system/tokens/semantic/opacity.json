@@ -1,0 +1,10 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "opacity": {
+    "disabled": {
+      "$type": "number",
+      "$comment": "A sample (swatch, specimen) of something that does not apply right now. The text beside it takes text.disabled instead, which keeps it legible.",
+      "$value": 0.4
+    }
+  }
+}

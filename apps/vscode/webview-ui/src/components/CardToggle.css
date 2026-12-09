@@ -1,0 +1,21 @@
+/* CardToggle — the chevron at the end of a card's header that folds and unfolds
+   what is under it. One definition for every card, so a collection and a
+   composite fold the same way and a card that cannot fold shows nothing. */
+
+.card-toggle {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  flex-shrink:     0;
+  width:           var(--card-toggle-size, 16px);
+  height:          var(--card-toggle-size, 16px);
+  padding:         0;
+  border:          none;
+  background:      transparent;
+  color:           var(--icon-secondary);
+  cursor:          pointer;
+}
+
+.card-toggle:hover {
+  color:           var(--icon-primary);
+}

@@ -1,0 +1,165 @@
+{
+  "themes": ["light", "dark"],
+  "defaultTheme": "light",
+  "imports": [
+    { "from": "index.css", "to": "tokens.css", "layer": "tokens" },
+    { "from": "index.css", "to": "button.css" },
+    { "from": "index.css", "to": "card.css" },
+    { "from": "tokens.css", "to": "tokens/colors.css" },
+    { "from": "tokens.css", "to": "tokens/spacing.css" },
+    { "from": "button.css", "to": "tokens.css" },
+    { "from": "card.css", "to": "button.css", "conditions": "screen and (min-width: 600px)" }
+  ],
+  "converters": [
+    { "id": "rev:--color-primary|[data-theme=\"dark\"]", "kind": "setReversal", "origin": "detected", "live": true, "paused": false, "status": "inSync", "drift": 0, "mode": "ref", "sourceId": "--color-brand", "targetId": "--color-primary@dark", "detail": "color-brand-*" }
+  ],
+  "files": ["tokens/colors.css", "tokens/spacing.css", "tokens.css", "button.css", "card.css"],
+  "collections": [
+    {
+      "id": "--color-blue",
+      "prefix": "--color-blue",
+      "label": "color-blue",
+      "tokens": [
+        { "name": "--color-blue-050", "rawValue": "#dbeafe", "type": "color", "dtcgType": "color" },
+        { "name": "--color-blue-100", "rawValue": "#bfdbfe", "type": "color", "dtcgType": "color" },
+        { "name": "--color-blue-200", "rawValue": "#93c5fd", "type": "color", "dtcgType": "color" },
+        { "name": "--color-blue-300", "rawValue": "#60a5fa", "type": "color", "dtcgType": "color" },
+        { "name": "--color-blue-400", "rawValue": "#3b82f6", "type": "color", "dtcgType": "color" },
+        { "name": "--color-blue-500", "rawValue": "#005ccc", "type": "color", "dtcgType": "color" },
+        { "name": "--color-blue-600", "rawValue": "#0049a8", "type": "color", "dtcgType": "color" },
+        { "name": "--color-blue-700", "rawValue": "#003785", "type": "color", "dtcgType": "color" },
+        { "name": "--color-blue-800", "rawValue": "#002561", "type": "color", "dtcgType": "color" },
+        { "name": "--color-blue-900", "rawValue": "#00133e", "type": "color", "dtcgType": "color" }
+      ],
+      "type": "color",
+      "level": 0,
+      "file": "tokens/colors.css"
+    },
+    {
+      "id": "--space",
+      "prefix": "--space",
+      "label": "space",
+      "tokens": [
+        { "name": "--space-1", "rawValue": "1px", "type": "spacing", "dtcgType": "dimension" },
+        { "name": "--space-2", "rawValue": "2px", "type": "spacing", "dtcgType": "dimension" },
+        { "name": "--space-3", "rawValue": "3px", "type": "spacing", "dtcgType": "dimension" },
+        { "name": "--space-5", "rawValue": "5px", "type": "spacing", "dtcgType": "dimension" },
+        { "name": "--space-8", "rawValue": "8px", "type": "spacing", "dtcgType": "dimension" },
+        { "name": "--space-13", "rawValue": "13px", "type": "spacing", "dtcgType": "dimension" },
+        { "name": "--space-21", "rawValue": "21px", "type": "spacing", "dtcgType": "dimension" },
+        { "name": "--space-34", "rawValue": "34px", "type": "spacing", "dtcgType": "dimension" },
+        { "name": "--space-55", "rawValue": "55px", "type": "spacing", "dtcgType": "dimension" }
+      ],
+      "type": "spacing",
+      "level": 0,
+      "file": "tokens/spacing.css"
+    },
+    {
+      "id": "--space2",
+      "prefix": "--space2",
+      "label": "space2",
+      "tokens": [
+        { "name": "--space2-1", "rawValue": "1px", "type": "spacing", "dtcgType": "dimension" },
+        { "name": "--space2-2", "rawValue": "2px", "type": "spacing", "dtcgType": "dimension" },
+        { "name": "--space2-4", "rawValue": "4px", "type": "spacing", "dtcgType": "dimension" },
+        { "name": "--space2-8", "rawValue": "8px", "type": "spacing", "dtcgType": "dimension" },
+        { "name": "--space2-16", "rawValue": "16px", "type": "spacing", "dtcgType": "dimension" },
+        { "name": "--space2-32", "rawValue": "32px", "type": "spacing", "dtcgType": "dimension" },
+        { "name": "--space2-64", "rawValue": "64px", "type": "spacing", "dtcgType": "dimension" },
+        { "name": "--space2-128", "rawValue": "128px", "type": "spacing", "dtcgType": "dimension" }
+      ],
+      "type": "spacing",
+      "level": 0,
+      "file": "tokens/spacing.css"
+    },
+    {
+      "id": "--color-brand",
+      "prefix": "--color-brand",
+      "label": "color-brand",
+      "tokens": [
+        { "name": "--color-brand-50", "rawValue": "#e0f2ff", "type": "color", "dtcgType": "color" },
+        { "name": "--color-brand-100", "rawValue": "#bfe3ff", "type": "color", "dtcgType": "color" },
+        { "name": "--color-brand-200", "rawValue": "#93ccff", "type": "color", "dtcgType": "color" },
+        { "name": "--color-brand-300", "rawValue": "#60adff", "type": "color", "dtcgType": "color" },
+        { "name": "--color-brand-400", "rawValue": "#3b8dff", "type": "color", "dtcgType": "color" },
+        { "name": "--color-brand-500", "rawValue": "#1a6dff", "type": "color", "dtcgType": "color" },
+        { "name": "--color-brand-600", "rawValue": "#0a53d6", "type": "color", "dtcgType": "color" },
+        { "name": "--color-brand-700", "rawValue": "#0a3fa8", "type": "color", "dtcgType": "color" },
+        { "name": "--color-brand-800", "rawValue": "#0a2d7a", "type": "color", "dtcgType": "color" },
+        { "name": "--color-brand-900", "rawValue": "#0a1d4d", "type": "color", "dtcgType": "color" }
+      ],
+      "type": "color",
+      "level": 0,
+      "file": "tokens/colors.css"
+    },
+    {
+      "id": "--color-primary",
+      "prefix": "--color-primary",
+      "label": "color-primary",
+      "tokens": [
+        { "name": "--color-primary-50", "rawValue": "var(--color-brand-50)", "refs": ["--color-brand-50"], "type": "color", "dtcgType": "color" },
+        { "name": "--color-primary-100", "rawValue": "var(--color-brand-100)", "refs": ["--color-brand-100"], "type": "color", "dtcgType": "color" },
+        { "name": "--color-primary-200", "rawValue": "var(--color-brand-200)", "refs": ["--color-brand-200"], "type": "color", "dtcgType": "color" },
+        { "name": "--color-primary-300", "rawValue": "var(--color-brand-300)", "refs": ["--color-brand-300"], "type": "color", "dtcgType": "color" },
+        { "name": "--color-primary-400", "rawValue": "var(--color-brand-400)", "refs": ["--color-brand-400"], "type": "color", "dtcgType": "color" },
+        { "name": "--color-primary-500", "rawValue": "var(--color-brand-500)", "refs": ["--color-brand-500"], "type": "color", "dtcgType": "color" },
+        { "name": "--color-primary-600", "rawValue": "var(--color-brand-600)", "refs": ["--color-brand-600"], "type": "color", "dtcgType": "color" },
+        { "name": "--color-primary-700", "rawValue": "var(--color-brand-700)", "refs": ["--color-brand-700"], "type": "color", "dtcgType": "color" },
+        { "name": "--color-primary-800", "rawValue": "var(--color-brand-800)", "refs": ["--color-brand-800"], "type": "color", "dtcgType": "color" },
+        { "name": "--color-primary-900", "rawValue": "var(--color-brand-900)", "refs": ["--color-brand-900"], "type": "color", "dtcgType": "color" }
+      ],
+      "type": "color",
+      "level": 1,
+      "file": "tokens/colors.css",
+      "scope": ":root",
+      "scopeLabel": ":root"
+    },
+    {
+      "id": "--color-primary@dark",
+      "prefix": "--color-primary",
+      "label": "color-primary",
+      "tokens": [
+        { "name": "--color-primary-50", "rawValue": "var(--color-brand-900)", "refs": ["--color-brand-900"], "type": "color" },
+        { "name": "--color-primary-100", "rawValue": "var(--color-brand-800)", "refs": ["--color-brand-800"], "type": "color" },
+        { "name": "--color-primary-200", "rawValue": "var(--color-brand-700)", "refs": ["--color-brand-700"], "type": "color" },
+        { "name": "--color-primary-300", "rawValue": "var(--color-brand-600)", "refs": ["--color-brand-600"], "type": "color" },
+        { "name": "--color-primary-400", "rawValue": "var(--color-brand-500)", "refs": ["--color-brand-500"], "type": "color" },
+        { "name": "--color-primary-500", "rawValue": "var(--color-brand-400)", "refs": ["--color-brand-400"], "type": "color" },
+        { "name": "--color-primary-600", "rawValue": "var(--color-brand-300)", "refs": ["--color-brand-300"], "type": "color" },
+        { "name": "--color-primary-700", "rawValue": "var(--color-brand-200)", "refs": ["--color-brand-200"], "type": "color" },
+        { "name": "--color-primary-800", "rawValue": "var(--color-brand-100)", "refs": ["--color-brand-100"], "type": "color" },
+        { "name": "--color-primary-900", "rawValue": "var(--color-brand-50)", "refs": ["--color-brand-50"], "type": "color" }
+      ],
+      "type": "color",
+      "level": 1,
+      "file": "tokens/colors.css",
+      "scope": "[data-theme=\"dark\"]",
+      "theme": "dark",
+      "scopeLabel": "[data-theme=\"dark\"]"
+    }
+  ],
+  "tokens": [
+    { "name": "--color-white", "rawValue": "#ffffff", "refs": [], "file": "tokens/colors.css", "level": 0, "type": "color", "dtcgType": "color" },
+    { "name": "--color-gray-700", "rawValue": "#555f6d", "refs": [], "file": "tokens/colors.css", "level": 0, "type": "color", "dtcgType": "color" },
+    { "name": "--color-gray-100", "rawValue": "#f5f5f5", "refs": [], "file": "tokens/colors.css", "level": 0, "type": "color", "dtcgType": "color" },
+    { "name": "--token-primary", "rawValue": "var(--color-blue-500)", "refs": ["--color-blue-500"], "file": "tokens.css", "level": 1, "type": "color", "dtcgType": "color" },
+    { "name": "--token-surface", "rawValue": "var(--color-gray-100)", "refs": ["--color-gray-100"], "file": "tokens.css", "level": 1, "type": "color", "dtcgType": "color" },
+    { "name": "--token-on-primary", "rawValue": "var(--color-white)", "refs": ["--color-white"], "file": "tokens.css", "level": 1, "type": "color", "dtcgType": "color" },
+    { "name": "--gap-xs", "rawValue": "var(--space-3)", "refs": ["--space-3"], "file": "tokens.css", "level": 1, "type": "spacing", "dtcgType": "dimension" },
+    { "name": "--gap-sm", "rawValue": "var(--space-5)", "refs": ["--space-5"], "file": "tokens.css", "level": 1, "type": "spacing", "dtcgType": "dimension" },
+    { "name": "--gap-md", "rawValue": "var(--space-8)", "refs": ["--space-8"], "file": "tokens.css", "level": 1, "type": "spacing", "dtcgType": "dimension" },
+    { "name": "--gap-lg", "rawValue": "var(--space-13)", "refs": ["--space-13"], "file": "tokens.css", "level": 1, "type": "spacing", "dtcgType": "dimension" },
+    { "name": "--gap-xl", "rawValue": "var(--space-21)", "refs": ["--space-21"], "file": "tokens.css", "level": 1, "type": "spacing", "dtcgType": "dimension" },
+    { "name": "--btn-bg", "rawValue": "var(--token-primary)", "refs": ["--token-primary"], "file": "button.css", "level": 2, "type": "color", "dtcgType": "color" },
+    { "name": "--btn-text", "rawValue": "var(--token-on-primary)", "refs": ["--token-on-primary"], "file": "button.css", "level": 2, "type": "color", "dtcgType": "color" },
+    { "name": "--btn-padding-x", "rawValue": "var(--gap-md)", "refs": ["--gap-md"], "file": "button.css", "level": 2, "type": "spacing", "dtcgType": "dimension" },
+    { "name": "--btn-gap", "rawValue": "var(--gap-xs)", "refs": ["--gap-xs"], "file": "button.css", "level": 2, "type": "spacing", "dtcgType": "dimension" },
+    { "name": "--card-bg", "rawValue": "var(--token-surface)", "refs": ["--token-surface"], "file": "card.css", "level": 2, "type": "color", "dtcgType": "color" },
+    { "name": "--card-border", "rawValue": "var(--color-gray-700)", "refs": ["--color-gray-700"], "file": "card.css", "level": 2, "type": "color", "dtcgType": "color" },
+    { "name": "--card-2-shadow", "rawValue": "0px 10px 15px -3px var(--color-gray-700)", "refs": ["--color-gray-700"], "file": "card.css", "level": 2, "type": "color", "dtcgType": "shadow" },
+    { "name": "--card-title-font", "rawValue": "700 18px/1.4 Inter, sans-serif", "refs": [], "file": "card.css", "level": 2, "type": "text", "dtcgType": "typography" },
+    { "name": "--btn-label-save", "rawValue": "\"Save changes\"", "refs": [], "file": "button.css", "level": 2, "type": "text", "dtcgType": "string" },
+    { "name": "--card-padding", "rawValue": "var(--gap-lg)", "refs": ["--gap-lg"], "file": "card.css", "level": 2, "type": "spacing", "dtcgType": "dimension" },
+    { "name": "--card-gap", "rawValue": "var(--gap-sm)", "refs": ["--gap-sm"], "file": "card.css", "level": 2, "type": "spacing", "dtcgType": "dimension" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Side panels: the left sidebar and the preview panel. Component tier: references the semantic tier only, so it is themed through it.",
+  "sidebar": {
+    "bg": { "$type": "color", "$value": "{surface.sidebar}" }
+  }
+}

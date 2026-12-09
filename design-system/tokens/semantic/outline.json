@@ -1,0 +1,61 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "outline": {
+    "default": {
+      "$type": "color",
+      "$value": "{shade-neutral.400}"
+    },
+    "sidebars": {
+      "$type": "color",
+      "$value": "{shade-neutral.450}"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{shade-neutral.100}"
+    },
+    "subdued": {
+      "$type": "color",
+      "$value": "{shade-neutral.200}"
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "{outline.connector-selected}"
+    },
+    "connector": {
+      "$type": "color",
+      "$comment": "A Bezier connector between two cards. Read through edge.stroke-default.",
+      "$value": "{black-alpha.100}"
+    },
+    "connector-selected": {
+      "$type": "color",
+      "$comment": "A selected connector. Read through edge.stroke-selected; the light outline.selected is this too.",
+      "$value": "#004db3"
+    }
+  },
+  "shadow": {
+    "default": {
+      "$type": "color",
+      "$value": "{shade-neutral.900}"
+    }
+  },
+  "border": {
+    "sample": {
+      "$type": "color",
+      "$value": "{shade-neutral.600}"
+    },
+    "thickness": {
+      "$type": "dimension",
+      "$value": "1px"
+    }
+  },
+  "transparent": {
+    "10-light": {
+      "$type": "color",
+      "$value": "black-alpha-15"
+    },
+    "10-black": {
+      "$type": "color",
+      "$value": "{black-alpha.100}"
+    }
+  }
+}

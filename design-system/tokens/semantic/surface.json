@@ -1,0 +1,72 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "surface": {
+    "app": {
+      "$type": "color",
+      "$value": "{shade-neutral.50}"
+    },
+    "workspace": {
+      "$type": "color",
+      "$value": "{shade-neutral.15}"
+    },
+    "workspace-level": {
+      "$type": "color",
+      "$value": "{shade-neutral.15}"
+    },
+    "col": {
+      "$type": "color",
+      "$value": "#f3f4fa"
+    },
+    "col-header": {
+      "$type": "color",
+      "$value": "#f3f4fa"
+    },
+    "row-header": {
+      "$type": "color",
+      "$value": "#e8eaf0"
+    },
+    "card": {
+      "$type": "color",
+      "$value": "{shade-neutral.50}"
+    },
+    "group": {
+      "$type": "color",
+      "$comment": "Figma tokenator/semantic/surface/surface-default under a file group: the recessed panel the cards of one file sit in.",
+      "$value": "{black-alpha.50}"
+    },
+    "group-hover": {
+      "$type": "color",
+      "$comment": "The group panel while the pointer is anywhere in it: one step off its resting fill (VAR-128).",
+      "$value": "{shade-neutral.150}"
+    },
+    "node-active": {
+      "$type": "color",
+      "$value": "#dce8ff"
+    },
+    "sidebar": {
+      "$type": "color",
+      "$comment": "The fill of a side panel: the left sidebar and the preview panel. The same translucent white a card has, but its own token, so the panels can change without the cards.",
+      "$value": "{alpha-white.700}"
+    },
+    "toolbar": {
+      "$type": "color",
+      "$comment": "The fill of the floating toolbar. Light is white (Figma ta-header-filter-toolbar); dark sets its own in themes/dark.json.",
+      "$value": "{shade-neutral.0}"
+    },
+    "minimap": {
+      "$type": "color",
+      "$comment": "The fill of the minimap, over the canvas. Light follows the workspace; dark sets its own in themes/dark.json.",
+      "$value": "{surface.workspace-level}"
+    },
+    "active": {
+      "$type": "color",
+      "$value": "{shade-brand.500}"
+    }
+  },
+  "griphandle": {
+    "default": {
+      "$type": "color",
+      "$value": "{outline.subtle}"
+    }
+  }
+}

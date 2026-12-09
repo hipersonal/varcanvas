@@ -1,0 +1,161 @@
+/* ── React Flow graph overrides ─────────────────────────────────────────── */
+
+/* Middle-click pan cursor. xyflow's own stylesheet defines, in this order:
+     .react-flow__pane.draggable { cursor: grab; }
+     .react-flow__pane.dragging  { cursor: grabbing; }
+     .react-flow__pane.selection { cursor: pointer; }
+   `.dragging` is button-agnostic — it's set on any active pane drag,
+   middle-click pan included — but `selectionOnDrag` (left-drag rubber-band
+   select, on whenever Space isn't held) keeps `.selection` on the pane at
+   the same time, and being defined last it wins on equal specificity,
+   silently masking the grabbing cursor during a middle-click pan. A 3-class
+   selector outranks that unconditionally, regardless of either rule's
+   position in xyflow's sheet. */
+.react-flow__pane.dragging.selection {
+  cursor: grabbing;
+}
+
+/* Space held: the canvas is a surface to grab (utils/spacePan.ts). Everything in the
+   flow — its nodes, and the overlays drawn beside the renderer — stops taking the pointer, so a press lands on the pane and pans, and no hover
+   state — a column's resize rule, a text field, a card — can claim it first. !important
+   because those set pointer-events inline. */
+.react-flow.vc-space-pan .react-flow__viewport,
+.react-flow.vc-space-pan .react-flow__viewport *,
+.react-flow.vc-space-pan > :not(.react-flow__renderer),
+.react-flow.vc-space-pan > :not(.react-flow__renderer) * {
+  pointer-events: none !important;
+}
+.react-flow.vc-space-pan .react-flow__pane {
+  cursor: grab;
+}
+.react-flow.vc-space-pan .react-flow__pane.dragging {
+  cursor: grabbing;
+}
+
+/* Drag-select must not also text-select (VAR-125). The rubber-band sweeps
+   across node labels; with user-select on, the browser paints its own blue
+   selection over them and offers Cut/Copy/Paste on right-click. The canvas
+   has nothing to copy by selection — token names and values are edited
+   through their inputs, which stay selectable. */
+.react-flow {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.react-flow input,
+.react-flow textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* ── Edge paths ───────────────────────────────────────────────────────────────
+   Stroke colour, width, and dash are all set as inline styles inside
+   BezierConnectorEdge.tsx, referencing --edge-stroke-* and
+   --edge-stroke-width-* design tokens. CSS rules here are fallbacks only.    */
+
+/* E2.5 — slow march animation to ~30 % of default (RF default: 0.5s → 1.667s) */
+.react-flow__edge.animated .react-flow__edge-path,
+.react-flow__edge.animated path {
+  animation-duration: 1.667s;
+}
+
+/* E2.6 — the button on a connector under the pointer: a green plus that adds a token
+   between its two ends, and — only while Alt is held, as friction against an accidental
+   delete — the cross that severs it. It is one button: the plus turns an eighth of a turn
+   into the cross as Alt goes down, and back as it is released. */
+.edge-btn {
+  width: var(--size-cta-xs);
+  height: var(--size-cta-xs);
+  border-radius: 50%;
+  border: 1.5px solid var(--outline-default);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+.edge-btn__icon {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  flex-shrink: 0;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.edge-btn--delete .edge-btn__icon {
+  transform: rotate(45deg);
+}
+/* A button that first appears with Alt already down (a converter's connector) turns in too. */
+@starting-style {
+  .edge-btn--delete .edge-btn__icon { transform: rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .edge-btn__icon { transition: none; }
+}
+.edge-btn--create {
+  background: var(--edge-btn-create-bg);
+  border-color: var(--transparent-10-black);
+  color: var(--edge-btn-create-icon);
+}
+.edge-btn--create:hover {
+  background: var(--edge-btn-create-bg-hover);
+}
+.edge-btn--delete:hover {
+  background: var(--edge-btn-delete-bg-hover);
+  border-color: var(--transparent-10-black);
+  color: var(--edge-btn-delete-icon-hover);
+}
+
+/* Handles: 50% at rest, 100% on selection — intentional friction (error prevention).
+   Above the card they sit on — single circles and set diamonds alike — not under its backdrop. */
+.react-flow__handle {
+  z-index: 1;
+  opacity: 0.5;
+  transition: opacity 0.15s;
+}
+.react-flow__node.selected .react-flow__handle {
+  opacity: 1;
+}
+
+/* E2.1 — inline editing input inside token node */
+.token-field-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--seed-primary);
+  outline: none;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-primary);
+  padding: 0;
+  line-height: 1.3;
+}
+
+/* ── Zoom controls ────────────────────────────────────────────────────────────
+   xyflow ships its own light/dark palette for <Controls>, but it keys off
+   `colorMode` (a `.dark` class on .react-flow), which this app doesn't use —
+   it themes through `data-theme` and the design tokens. So the controls
+   (zoom in / out / fit / reset) stayed light on a dark canvas. Rebinding
+   xyflow's override variables to tokens makes them follow the theme with no
+   per-theme rules, the same way the cards do.                                */
+.react-flow__controls {
+  --xy-controls-button-background-color:       var(--surface-card);
+  --xy-controls-button-background-color-hover: var(--color-surface-control-hover);
+  --xy-controls-button-color:                  var(--icon-primary);
+  --xy-controls-button-color-hover:            var(--icon-primary);
+  --xy-controls-button-border-color:           var(--color-outline-control);
+  --xy-controls-box-shadow:                    0 0 0 1px var(--color-outline-control);
+}
+
+/* The file a new token is being saved in: a third in-line field under its value. */
+.token-file-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space2-4);
+  min-width: 0;
+  color: var(--node-value-color);
+}
+.token-file-field > .ac-field {
+  flex: 1;
+  min-width: 0;
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "node-card": {
+    "bg": {
+      "$type": "color",
+      "$value": "{alpha-white.700}"
+    },
+    "bg-selected": {
+      "$type": "color",
+      "$value": "{alpha-white.700}"
+    },
+    "border-selected": {
+      "$type": "color",
+      "$value": "{outline.selected}"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": {
+        "color": "rgba(0,0,0,0.05)",
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "2px",
+        "spread": "0px"
+      }
+    },
+    "shadow-selected": {
+      "$type": "shadow",
+      "$value": {
+        "color": "hsla(215, 12%, 28%, 0.16)",
+        "offsetX": "0px",
+        "offsetY": "8px",
+        "blur": "8px",
+        "spread": "0px"
+      }
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{outline.default}"
+    }
+  },
+  "node-name": {
+    "color": {
+      "$type": "color",
+      "$value": "#151719"
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "#1683ff"
+    }
+  },
+  "node-value": {
+    "color": {
+      "$type": "color",
+      "$value": "{shade-neutral.650}"
+    }
+  },
+  "node-swatch": {
+    "border": {
+      "$type": "color",
+      "$value": "rgba(255, 255, 255, 0.9)"
+    }
+  }
+}

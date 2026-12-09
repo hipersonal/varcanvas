@@ -1,0 +1,10 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "Modal chrome: the space around a modal's body and footer. Component tier, linked straight to the spacing scale so the modal's inset moves with --spacing-8.",
+  "modal": {
+    "padding": {
+      "$type": "dimension",
+      "$value": "{spacing.8}"
+    }
+  }
+}

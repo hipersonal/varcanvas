@@ -1,0 +1,25 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "sidebar": {
+    "active-bg": {
+      "$type": "color",
+      "$value": "rgba(49,77,157,0.1)"
+    },
+    "section-label": {
+      "$type": "color",
+      "$value": "rgba(42, 46, 51, 0.6)"
+    },
+    "active-color": {
+      "$type": "color",
+      "$value": "#061399"
+    },
+    "active-border": {
+      "$type": "color",
+      "$value": "#061399"
+    },
+    "inactive-color": {
+      "$type": "color",
+      "$value": "#3d434b"
+    }
+  }
+}

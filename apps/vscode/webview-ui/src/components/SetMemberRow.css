@@ -1,0 +1,53 @@
+/* SetMemberRow — a member row of a set card. The disabled look is the
+   `set-member` component tokens (design-system/tokens/component/set-member.json):
+   change them there, not here. */
+
+.set-member {
+  display:     flex;
+  align-items: center;
+  gap:         var(--spacing-8);
+  box-sizing:  border-box;
+  padding:     0 12px;
+  overflow:    hidden;
+}
+
+.set-member__label--step { min-width: 28px; flex-shrink: 0; }
+.set-member__label--chip { flex-shrink: 0; display: flex; gap: var(--space2-4); }
+
+.set-member__value {
+  flex:      1;
+  min-width: 0;
+  opacity:   0.7;
+}
+
+.set-member__text {
+  font-family:   var(--font-code-small-family);
+  font-size:     10px;
+  color:         var(--node-value-color);
+  display:       block;
+  white-space:   nowrap;
+  overflow:      hidden;
+  text-overflow: ellipsis;
+}
+.set-member__text--label { font-weight: 600; }
+.set-member__text--value { font-weight: 500; }
+
+/* ── Disabled: in the set, not what the canvas shows ─────────────────────── */
+
+.set-member--disabled { cursor: default; }
+
+.set-member--disabled .set-member__swatch {
+  opacity: var(--set-member-swatch-opacity-disabled);
+}
+
+.set-member--disabled .set-member__text--label { color: var(--set-member-label-disabled); }
+
+/* The value is already muted by its own opacity; the disabled colour replaces that. */
+.set-member--disabled .set-member__value { opacity: 1; }
+.set-member--disabled .set-member__text--value { color: var(--set-member-value-disabled); }
+
+.set-member--disabled .chip {
+  background:   transparent;
+  border-color: var(--set-member-chip-border-disabled);
+  color:        var(--set-member-label-disabled);
+}

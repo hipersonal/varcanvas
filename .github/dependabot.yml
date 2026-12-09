@@ -1,0 +1,19 @@
+# Weekly pull requests that keep dependencies current. A new version is only
+# proposed once it is a week old. Security updates do not wait for the schedule
+# (turn them on in Settings → Advanced Security).
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      actions: { patterns: ["*"] }
+
+  - package-ecosystem: npm
+    directories: [/, /apps/vscode/webview-ui, /apps/figma-plugin]
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    groups:
+      npm-minor-and-patch: { update-types: [minor, patch] }

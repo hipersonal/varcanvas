@@ -1,0 +1,21 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "statusbar": {
+    "height": {
+      "$type": "dimension",
+      "$value": "26px"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{surface.active}"
+    },
+    "text-muted": {
+      "$type": "color",
+      "$value": "rgba(255, 255, 255, 0.75)"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{shade-neutral.0}"
+    }
+  }
+}

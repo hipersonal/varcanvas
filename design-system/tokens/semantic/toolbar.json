@@ -1,0 +1,38 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "toolbar": {
+    "bg": {
+      "$type": "color",
+      "$comment": "Figma ta-header-filter-toolbar fill. The value is the surface token, which carries the dark theme.",
+      "$value": "{surface.toolbar}"
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "48px"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$comment": "Figma primitive/elevation-16.",
+      "$value": "{space2.16}"
+    },
+    "outline": {
+      "$type": "color",
+      "$comment": "Figma objects/card-outline #b2b3b3. Separator line and switch border.",
+      "$value": "{shade-neutral.300}"
+    },
+    "switch-bg": {
+      "$type": "color",
+      "$comment": "Figma semantic/surface/surface-subdued #e5e6e6. Track of the column / free-form switch.",
+      "$value": "{shade-neutral.100}"
+    },
+    "switch-knob": {
+      "$type": "color",
+      "$comment": "Figma semantic/surface/surface-level3 #ffffff. Knob of the column / free-form switch.",
+      "$value": "{shade-neutral.0}"
+    }
+  }
+}

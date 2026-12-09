@@ -1,0 +1,41 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "roundness": {
+    "default": {
+      "$type": "dimension",
+      "$value": "{space2.4}"
+    }
+  },
+  "nodes": {
+    "width": {
+      "$type": "dimension",
+      "$value": "240px"
+    },
+    "maxh": {
+      "$type": "dimension",
+      "$value": "52px"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{spacing.2}"
+    },
+    "padding-v": {
+      "$type": "dimension",
+      "$value": "{spacing.8}"
+    },
+    "roundness": {
+      "$type": "dimension",
+      "$value": "{space2.4}"
+    },
+    "padding-h": {
+      "$type": "dimension",
+      "$value": "{spacing.13}"
+    }
+  },
+  "node": {
+    "max-width": {
+      "$type": "dimension",
+      "$value": "100px"
+    }
+  }
+}

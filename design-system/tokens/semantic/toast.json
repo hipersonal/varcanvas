@@ -1,0 +1,17 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "toast": {
+    "border": {
+      "$type": "color",
+      "$value": "{shade-neutral.700}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{shade-neutral.900}"
+    }
+  }
+}

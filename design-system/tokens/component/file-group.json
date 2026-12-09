@@ -1,0 +1,36 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "File group (VAR-127, VAR-128): the label row and panel an Explicit column draws around the cards of one file, and the card it folds into. Figma: file-group-container, file-group-header-expanded / -collapsed (Comps). Component tier: references the semantic tier only.",
+  "file-group": {
+    "panel-bg":      { "$type": "color", "$value": "{surface.group}" },
+    "panel-border":  { "$type": "color", "$value": "{outline.default}" },
+    "panel-bg-hover": { "$type": "color", "$comment": "Hovering anywhere in a group: a faint tint, no change of size (VAR-128).", "$value": "{color-brand-alpha.50}" },
+    "panel-shadow": {
+      "$type": "shadow",
+      "$comment": "Figma INNER_SHADOW 0 2 4 rgba(0,0,0,.17): the panel is recessed.",
+      "$value": {
+        "color": "{black-alpha.200}",
+        "offsetX": "0px",
+        "offsetY": "2px",
+        "blur": "4px",
+        "spread": "0px",
+        "inset": true
+      }
+    },
+    "card-bg":       { "$type": "color", "$comment": "Folded, the group is a card like any other.", "$value": "{node-card.bg}" },
+    "card-border":   { "$type": "color", "$value": "{node-card.border}" },
+    "card-shadow": {
+      "$type": "shadow",
+      "$value": {
+        "color": "{black-alpha.600}",
+        "offsetX": "0px",
+        "offsetY": "1px",
+        "blur": "2px",
+        "spread": "0px"
+      }
+    },
+    "label":         { "$type": "color", "$comment": "Path and counters. Figma: objects/button/secondary-label.", "$value": "{color.text.subtle}" },
+    "chevron":       { "$type": "color", "$comment": "Figma: semantic/surface/action-primary.", "$value": "{color.action.primary}" },
+    "conflict":      { "$type": "color", "$comment": "The import-conflict mark. Figma: primitive/danger-600.", "$value": "{color.action.danger}" }
+  }
+}

@@ -1,0 +1,39 @@
+/* Chip — a short label in a pill. The search bar's keyword chip, and the variant
+   chip on a token card. With a remove button it is a keyword you can take back;
+   without one it is only a label. */
+
+.chip {
+  display:      inline-flex;
+  align-items:  center;
+  gap:          var(--spacing-3);
+  height:       18px;
+  padding:      0 var(--spacing-5);
+  background:   var(--surface-row-header);
+  border:       var(--border-thickness) solid var(--outline-subdued);
+  border-radius: var(--spacing-3);
+  font-family:  var(--font-code-small-family);
+  font-size:    10px;
+  font-weight:  500;
+  color:        var(--header-text);
+  white-space:  nowrap;
+  flex-shrink:  0;
+  user-select:  none;
+}
+
+/* The remove button takes the right padding's place. */
+.chip--removable {
+  padding-right: var(--spacing-3);
+}
+
+.chip__remove {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  width:           12px;
+  height:          12px;
+  padding:         0;
+  background:      none;
+  border:          none;
+  cursor:          pointer;
+  color:           var(--header-text-muted);
+}
