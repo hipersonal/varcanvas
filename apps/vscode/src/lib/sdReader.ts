@@ -9,7 +9,7 @@
 // the graph are, by construction, the names that get compiled.
 //
 // One SdBuild == one SD instance == one theme. Tokens carry their build id so
-// light/dark/zero-one declarations of the same custom property stay distinct
+// light/dark/high-contrast declarations of the same custom property stay distinct
 // instead of overwriting each other in a flat map.
 //
 // SD 5.x is ESM-only while this extension compiles to CommonJS, so it is loaded

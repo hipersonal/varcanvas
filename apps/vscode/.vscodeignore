@@ -16,3 +16,4 @@ node_modules/style-dictionary/examples/**
 **/*.d.ts
 **/*.d.mts
 **/*.d.cts
+**/.eslintcache

@@ -151,7 +151,7 @@ function keyOffsets(text: string, key: string): number[] {
 
 /**
  * Top-level `key: value` pairs of a balanced `{...}` region, offsets relative to
- * that region. Keys may be quoted (`'zero-one': …`), which is why this walks the
+ * that region. Keys may be quoted (`'high-contrast': …`), which is why this walks the
  * text rather than matching against a masked copy — masking blanks the very
  * quoted key we are trying to read.
  */
@@ -499,7 +499,7 @@ export function deriveBuildId(
   }
   if (selector) {
     if (selector.trim() === ':root') { return 'light'; }
-    // `.dark` → dark;  [data-limen-theme="zero-one"] → zero-one
+    // `.dark` → dark;  [data-theme="high-contrast"] → high-contrast
     const attr = /=\s*["']?([\w-]+)["']?\s*\]/.exec(selector);
     if (attr) { return attr[1]; }
     const cls = /^\s*\.([\w-]+)/.exec(selector);

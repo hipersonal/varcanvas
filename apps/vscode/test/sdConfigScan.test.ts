@@ -136,7 +136,7 @@ import { resolve, dirname } from 'path';
 const tokensDir = resolve(__dirname, 'tokens');
 const TRANSFORMS = ['attribute/cti', 'name/kebab', 'color/css', 'fontFamily/css', 'shadow/css/shorthand'];
 
-const shared = { hooks: { transformGroups: { limen: TRANSFORMS } } };
+const shared = { hooks: { transformGroups: { acme: TRANSFORMS } } };
 
 const light = new StyleDictionary({
   source: [
@@ -148,7 +148,7 @@ const light = new StyleDictionary({
   platforms: {
     css: {
       transforms: TRANSFORMS,
-      prefix: 'limen',
+      prefix: 'acme',
       files: [{ destination: 'theme.light.css', format: 'css/variables',
                 options: { selector: ':root', outputReferences: true } }],
     },
@@ -167,13 +167,13 @@ const dark = new StyleDictionary({
   },
 });
 
-const zeroOne = new StyleDictionary({
-  source: [\`\${tokensDir}/semantic/colour-zero-one.json\`],
+const highContrast = new StyleDictionary({
+  source: [\`\${tokensDir}/semantic/colour-high-contrast.json\`],
   platforms: {
     css: {
       transforms: TRANSFORMS,
-      files: [{ destination: 'theme.zero-one.css', format: 'css/variables',
-                options: { selector: '[data-limen-theme="zero-one"]' } }],
+      files: [{ destination: 'theme.high-contrast.css', format: 'css/variables',
+                options: { selector: '[data-theme="high-contrast"]' } }],
     },
   },
 });
@@ -187,7 +187,7 @@ describe('scanSdConfig — three-build target shape', () => {
   });
 
   it('derives theme ids from dotted destinations', () => {
-    expect(builds.map(b => b.id)).toEqual(['light', 'dark', 'zero-one']);
+    expect(builds.map(b => b.id)).toEqual(['light', 'dark', 'high-contrast']);
   });
 
   it('resolves `transforms: TRANSFORMS` through the identifier alias', () => {
@@ -197,7 +197,7 @@ describe('scanSdConfig — three-build target shape', () => {
   });
 
   it('reads the prefix where declared and leaves it unset elsewhere', () => {
-    expect(builds[0].prefix).toBe('limen');
+    expect(builds[0].prefix).toBe('acme');
     expect(builds[1].prefix).toBeUndefined();
   });
 
@@ -207,7 +207,7 @@ describe('scanSdConfig — three-build target shape', () => {
   });
 
   it('does not mistake a selector containing brackets for a build boundary', () => {
-    expect(builds[2].selector).toBe('[data-limen-theme="zero-one"]');
+    expect(builds[2].selector).toBe('[data-theme="high-contrast"]');
   });
 });
 
@@ -248,7 +248,7 @@ describe('scanSdConfig — declarative export default', () => {
 
 describe('deriveBuildId', () => {
   it('takes the last dotted segment of a destination', () => {
-    expect(deriveBuildId('theme.zero-one.css', undefined, 0)).toBe('zero-one');
+    expect(deriveBuildId('theme.high-contrast.css', undefined, 0)).toBe('high-contrast');
     expect(deriveBuildId('build/light.css', undefined, 0)).toBe('light');
   });
 
