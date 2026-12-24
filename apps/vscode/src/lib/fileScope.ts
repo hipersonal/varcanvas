@@ -12,6 +12,7 @@
 
 import * as path from 'path';
 import type { SdBuild } from './sdConfigScan';
+import { toGlobPath, toPosix } from './paths';
 export { folderPath, pickColumnTargetFile, type ColumnFileToken } from './columnFile';
 
 export interface FileScope {
@@ -89,9 +90,10 @@ export function withExtraSources(
   extra: readonly string[],
   workspaceRoot: string,
 ): SdBuild[] {
+  const root = toGlobPath(workspaceRoot).replace(/\/$/, '');
   const files = extra
     .filter(f => isCompatibleFile(f, 'json'))
-    .map(f => path.join(workspaceRoot, f));
+    .map(f => `${root}/${toPosix(f)}`);
   if (builds.length === 0 || files.length === 0) { return [...builds]; }
   const [base, ...rest] = builds;
   const source = [...base.source, ...files.filter(f => !base.source.includes(f))];

@@ -58,6 +58,7 @@ import {
   SD_CONFIG_NAMES,
   type SdBuild,
 } from './lib/sdConfigScan';
+import { toWorkspaceRelative } from './lib/paths';
 import { readTokensViaSd, type JsonTokenEntry } from './lib/sdReader';
 import {
   applyFileScope, dropExcludedTokens, isCompatibleFile, isWorkspaceRelative, normaliseScope, pickColumnTargetFile,
@@ -756,7 +757,7 @@ class VarCanvasPanel {
     let outside = 0;
     let incompatible = 0;
     for (const uri of picked) {
-      const rel = path.relative(wsRoot, uri.fsPath);
+      const rel = toWorkspaceRelative(uri.fsPath, wsRoot);
       if (!isWorkspaceRelative(rel)) { outside++; continue; }
       const stat = await vscode.workspace.fs.stat(uri);
       if (stat.type & vscode.FileType.Directory) {
@@ -764,7 +765,7 @@ class VarCanvasPanel {
           new vscode.RelativePattern(uri, `**/*.${mode}`),
           '**/node_modules/**',
         );
-        for (const f of found) { files.add(path.relative(wsRoot, f.fsPath)); }
+        for (const f of found) { files.add(toWorkspaceRelative(f.fsPath, wsRoot)); }
       } else if (isCompatibleFile(rel, mode)) {
         files.add(rel);
       } else {
@@ -2362,7 +2363,7 @@ class VarCanvasPanel {
     const newGroupKey = newPrefix.replace(/^--/, '');
     const dtcgUris = await vscode.workspace.findFiles('**/*.json', EXCLUDE_GLOB);
     for (const uri of dtcgUris) {
-      const relFile = path.relative(wsRoot, uri.fsPath);
+      const relFile = toWorkspaceRelative(uri.fsPath, wsRoot);
       await this._stageJsonEdit(relFile, text =>
         hasToken(text, [groupKey]) ? renameKey(text, [groupKey], newGroupKey) : text,
       );
@@ -3300,7 +3301,7 @@ async function hydrateDtcgMeta(candidateUris: vscode.Uri[]): Promise<{
  */
 async function cssParseSet(wsRoot: string, scope: FileScope): Promise<Array<{ abs: string; rel: string }>> {
   const uris = await vscode.workspace.findFiles('**/*.css', EXCLUDE_GLOB);
-  const discovered = uris.map(uri => path.relative(wsRoot, uri.fsPath));
+  const discovered = uris.map(uri => toWorkspaceRelative(uri.fsPath, wsRoot));
   const live = { ...scope, extra: scope.extra.filter(f => fs.existsSync(path.join(wsRoot, f))) };
   return applyFileScope(discovered, live, 'css').map(rel => ({ abs: path.join(wsRoot, rel), rel }));
 }

@@ -17,13 +17,13 @@
 // `module: Node16`.
 
 import * as fs from 'fs';
-import * as path from 'path';
 import { displayCategory } from './dtcgType';
 import { DTCG_FONT_WEIGHTS, formatFont } from './font';
 import { inferTokenType, type TokenEntry } from '../tokenParser';
 import { componentsToHex } from '../color';
 import { FALLBACK_TRANSFORMS, type SdBuild } from './sdConfigScan';
 import { offsetOfProperty } from './jsonEdit';
+import { toGlobPath, toWorkspaceRelative } from './paths';
 
 /** A token as the reader sees it — a TokenEntry plus its JSON provenance. */
 export interface JsonTokenEntry extends TokenEntry {
@@ -361,8 +361,9 @@ export async function readTokensViaSd(
       const compile = async (platform: Record<string, unknown>) => {
         if (build.prefix) { platform.prefix = build.prefix; }
         const sd = new StyleDictionary({
-          source:  build.source,
-          include: build.include,
+          // Builds from settings or a file picker may still carry `\` paths.
+          source:  build.source.map(toGlobPath),
+          include: build.include.map(toGlobPath),
           // `brokenReferences` only accepts 'throw' | 'console'; 'console' is the
           // non-throwing one, so a dangling alias degrades to a warning.
           log: { verbosity: 'silent', warnings: 'warn', errors: { brokenReferences: 'console' } },
@@ -426,7 +427,7 @@ export async function readTokensViaSd(
           }
         }
 
-        const relFile = toRelative(t.filePath, opts.workspaceRoot);
+        const relFile = toWorkspaceRelative(t.filePath, opts.workspaceRoot);
         files.add(relFile);
         const pos = positionInFile(t.filePath, t.path, fileText);
 
@@ -472,11 +473,6 @@ function toCssName(token: TransformedTokenish): string {
   const override = cssNameOverride(token);
   if (override) { return override.startsWith('--') ? override : `--${override}`; }
   return token.name.startsWith('--') ? token.name : `--${token.name}`;
-}
-
-function toRelative(absPath: string, workspaceRoot: string): string {
-  const rel = path.relative(workspaceRoot, absPath);
-  return rel.startsWith('..') ? absPath : rel;
 }
 
 function describe(err: unknown): string {

@@ -13,6 +13,8 @@
 // Pure: text in, builds out. No fs, no vscode — the caller supplies file contents
 // and the directory to resolve relative paths against.
 
+import { rootOf, toGlobPath, toPosix } from './paths';
+
 export interface SdBuild {
   /** Stable identifier, also the theme name shown in the UI. */
   id: string;
@@ -363,10 +365,10 @@ function foldStringLiteral(
 function joinPathParts(parts: string[], configDir: string): string {
   let out = '';
   for (const part of parts) {
-    if (part.startsWith('/')) { out = part; continue; }  // absolute segment resets
+    if (rootOf(part)) { out = part; continue; }  // absolute segment resets
     out = out === '' ? part : `${out.replace(/\/+$/, '')}/${part.replace(/^\/+/, '')}`;
   }
-  if (!out.startsWith('/')) {
+  if (!rootOf(out)) {
     out = `${configDir.replace(/\/+$/, '')}/${out}`;
   }
   return normalizePath(out);
@@ -374,14 +376,14 @@ function joinPathParts(parts: string[], configDir: string): string {
 
 /** Collapse `.` and `..` segments. Kept local so the module stays fs-free. */
 function normalizePath(p: string): string {
-  const absolute = p.startsWith('/');
+  const root = rootOf(p);
   const out: string[] = [];
-  for (const seg of p.split('/')) {
+  for (const seg of p.slice(root.length).split('/')) {
     if (seg === '' || seg === '.') { continue; }
     if (seg === '..') { out.pop(); continue; }
     out.push(seg);
   }
-  return (absolute ? '/' : '') + out.join('/');
+  return root + out.join('/');
 }
 
 // ── Build extraction ───────────────────────────────────────────────────────
@@ -516,6 +518,7 @@ export function deriveBuildId(
  * source order — which for a light/dark/theme config is the theme order.
  */
 export function scanSdConfig(text: string, configDir: string): SdBuild[] {
+  configDir = toGlobPath(configDir);
   const bindings = collectBindings(text, configDir);
   const customGroups = collectTransformGroups(text, bindings, configDir);
   const masked   = maskNonCode(text);
@@ -583,7 +586,7 @@ function dedupeBuildIds(builds: SdBuild[]): SdBuild[] {
 }
 
 function absolutize(glob: string, configDir: string): string {
-  return glob.startsWith('/') ? normalizePath(glob) : normalizePath(`${configDir}/${glob}`);
+  return rootOf(glob) ? normalizePath(glob) : normalizePath(`${configDir.replace(/\/+$/, '')}/${glob}`);
 }
 
 // ── Fallback discovery ─────────────────────────────────────────────────────
@@ -596,7 +599,7 @@ function absolutize(glob: string, configDir: string): string {
 export function globsFromTokenFiles(tokenFilePaths: string[]): string[] {
   const dirs = new Set<string>();
   for (const p of tokenFilePaths) {
-    const dir = p.replace(/\/[^/]*$/, '');
+    const dir = toGlobPath(p).replace(/\/[^/]*$/, '');
     dirs.add(dir);
   }
   // Collapse child directories into a recursive glob on the shallowest ancestor.
@@ -649,11 +652,9 @@ export function resolveBuilds(opts: {
 
 // ── Load order of the token files (VAR-127) ─────────────────────────────────
 
-const posix = (p: string) => p.replace(/\\/g, '/');
-
 /** A glob as a regular expression: `**`, `*`, `?` and `{a,b}` — what Style Dictionary configs use. */
 function globToRegExp(glob: string): RegExp {
-  const g = posix(glob);
+  const g = toPosix(glob);
   let re = '';
   for (let i = 0; i < g.length; i++) {
     const c = g[i];
@@ -688,8 +689,8 @@ export interface FileLoadOrder {
  * root joins the two.
  */
 export function orderFilesBySources(builds: readonly SdBuild[], files: readonly string[], workspaceRoot: string): FileLoadOrder {
-  const root = posix(workspaceRoot).replace(/\/$/, '');
-  const abs  = new Map(files.map(f => [f, `${root}/${posix(f)}`] as const));
+  const root = toPosix(workspaceRoot).replace(/\/$/, '');
+  const abs  = new Map(files.map(f => [f, `${root}/${toPosix(f)}`] as const));
   const placed = new Set<string>();
   const fileOrder: string[] = [];
 

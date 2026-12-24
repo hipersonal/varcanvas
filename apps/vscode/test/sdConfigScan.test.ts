@@ -13,8 +13,11 @@ import {
   FALLBACK_TRANSFORMS,
   type SdBuild,
 } from '../src/lib/sdConfigScan';
+import { toPosix } from '../src/lib/paths';
 
 const REPO = path.resolve(__dirname, '..', '..', '..');
+// Globs use forward slashes on every OS.
+const inRepo = (p: string) => toPosix(path.join(REPO, p));
 
 // ── Binding folding ────────────────────────────────────────────────────────
 
@@ -73,18 +76,18 @@ describe('scanSdConfig — local design-system/build-tokens.mjs', () => {
 
   it('folds ${tokensDir} template globs into absolute paths', () => {
     expect(builds[0].source).toEqual([
-      path.join(REPO, 'design-system/tokens/primitives/**/*.json'),
-      path.join(REPO, 'design-system/tokens/semantic/**/*.json'),
-      path.join(REPO, 'design-system/tokens/component/**/*.json'),
+      inRepo('design-system/tokens/primitives/**/*.json'),
+      inRepo('design-system/tokens/semantic/**/*.json'),
+      inRepo('design-system/tokens/component/**/*.json'),
     ]);
   });
 
   it('separates the dark build source from its include set', () => {
-    expect(builds[1].source).toEqual([path.join(REPO, 'design-system/tokens/themes/dark.json')]);
+    expect(builds[1].source).toEqual([inRepo('design-system/tokens/themes/dark.json')]);
     expect(builds[1].include).toEqual([
-      path.join(REPO, 'design-system/tokens/primitives/**/*.json'),
-      path.join(REPO, 'design-system/tokens/semantic/**/*.json'),
-      path.join(REPO, 'design-system/tokens/component/**/*.json'),
+      inRepo('design-system/tokens/primitives/**/*.json'),
+      inRepo('design-system/tokens/semantic/**/*.json'),
+      inRepo('design-system/tokens/component/**/*.json'),
     ]);
   });
 
@@ -208,6 +211,34 @@ describe('scanSdConfig — three-build target shape', () => {
 
   it('does not mistake a selector containing brackets for a build boundary', () => {
     expect(builds[2].selector).toBe('[data-theme="high-contrast"]');
+  });
+});
+
+// ── Windows paths ──────────────────────────────────────────────────────────
+
+describe('scanSdConfig — Windows paths', () => {
+  it('keeps one drive root when a binding already holds an absolute path', () => {
+    const src = `
+      const tokensDir = resolve(__dirname, 'tokens');
+      const sd = new StyleDictionary({
+        source: [\`\${tokensDir}/a/**/*.json\`, 'b.json', '../shared/c.json'],
+      });
+    `;
+    expect(scanSdConfig(src, 'D:\\ws\\design-system')[0].source).toEqual([
+      'D:/ws/design-system/tokens/a/**/*.json',
+      'D:/ws/design-system/b.json',
+      'D:/ws/shared/c.json',
+    ]);
+  });
+
+  it('keeps the server and share of a network path', () => {
+    const src = `export default { source: ['../t/*.json'] };`;
+    expect(scanSdConfig(src, '\\\\server\\share\\ds')[0].source).toEqual(['//server/share/t/*.json']);
+  });
+
+  it('groups token files found by their Windows paths', () => {
+    expect(globsFromTokenFiles(['c:\\ws\\tokens\\a\\x.json', 'c:\\ws\\tokens\\base.json']))
+      .toEqual(['c:/ws/tokens/**/*.json']);
   });
 });
 
