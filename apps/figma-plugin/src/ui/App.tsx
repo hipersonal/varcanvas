@@ -6,7 +6,7 @@ import { Modal, ModalFooter } from '@varcanvas/ui/components/Modal';
 import { ToastContainer, useToast } from '@varcanvas/ui/components/Toast';
 import { FloatingToolbar } from '@varcanvas/ui/components/FloatingToolbar';
 import { Header } from '@varcanvas/ui/components/Header';
-import { SettingsModal } from '@varcanvas/ui/components/SettingsModal';
+import { PreferencesModal } from '@varcanvas/ui/components/PreferencesModal';
 import { GripHandle } from '@varcanvas/ui/components/GripHandle';
 import { PREVIEW_PANEL_WIDTH, TokenPreviewPanel, previewWidthAfter } from '@varcanvas/ui/components/TokenPreviewPanel';
 import type { TokenNodeData } from '@varcanvas/ui/components/VarCanvasNode';
@@ -18,7 +18,7 @@ import type { SortMode, TokenGraph } from '@varcanvas/ui/types';
 import { sidebarCopy } from '@varcanvas/ui/utils/sidebarCopy';
 import { useSidebarLayout } from '@varcanvas/ui/utils/sidebarLayout';
 import { useChipSearch } from '@varcanvas/ui/utils/useChipSearch';
-import { clampMaxZoom, maxZoomScale } from '@varcanvas/ui/utils/zoomSetting';
+import { clampMaxZoom, maxZoomScale } from '@varcanvas/ui/utils/zoomPreference';
 import { colorModifierCopy } from '@varcanvas/ui/utils/colorModifierCopy';
 import { PROTOCOL_VERSION, type Edit, type GeneratorRecord } from '../shared/protocol';
 import { insideFigma, onMainMessage, sendToMain } from './bridge';
@@ -63,13 +63,13 @@ export function App() {
   const [themeMode, setThemeMode] = useState<'light' | 'dark' | 'system'>('system');
   const theme = themeMode === 'system' ? figmaTheme : themeMode;
   const [helpOpen, setHelpOpen] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [preferencesOpen, setPreferencesOpen] = useState(false);
   // Maximum zoom, in percent: remembered per user by the main thread, which hands it over with `init`.
   const [maxZoom, setMaxZoomState] = useState(() => clampMaxZoom(undefined));
   const setMaxZoom = useCallback((percent: number) => {
     const next = clampMaxZoom(percent);
     setMaxZoomState(next);
-    sendToMain({ type: 'saveSettings', settings: { maxZoom: next } });
+    sendToMain({ type: 'savePreferences', preferences: { maxZoom: next } });
   }, []);
   const [fileName, setFileName] = useState<string | undefined>();
   const [file, setFile] = useState<FileState>({ kind: 'reading' });
@@ -131,7 +131,7 @@ export function App() {
     const off = onMainMessage(m => {
       if (m.type === 'init') {
         setFileName(m.fileName);
-        if (m.settings?.maxZoom !== undefined) { setMaxZoomState(clampMaxZoom(m.settings.maxZoom)); }
+        if (m.preferences?.maxZoom !== undefined) { setMaxZoomState(clampMaxZoom(m.preferences.maxZoom)); }
       }
       else if (m.type === 'graph') {
         setFile({ kind: 'graph', graph: m.graph as unknown as TokenGraph });
@@ -282,7 +282,7 @@ export function App() {
         onAddClick={e => (graph && graph.files.length === 0 ? setCreatingCollection(true) : setCreateMenu({ x: e.clientX, y: e.clientY }))}
         addDisabled={!graph || !onEdit}
         onHelpClick={() => setHelpOpen(true)}
-        onSettingsClick={() => setSettingsOpen(true)}
+        onPreferencesClick={() => setPreferencesOpen(true)}
       />
       <div style={{ flex: 1, minHeight: 0, display: 'flex' }}>
       {/* The categories, and no files: a Figma file is the one file. */}
@@ -360,7 +360,7 @@ export function App() {
       </footer>
 
       <HelpModal open={helpOpen} onClose={() => setHelpOpen(false)} theme={theme} />
-      <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} theme={theme} maxZoom={maxZoom} onMaxZoomChange={setMaxZoom} />
+      <PreferencesModal open={preferencesOpen} onClose={() => setPreferencesOpen(false)} theme={theme} maxZoom={maxZoom} onMaxZoomChange={setMaxZoom} />
 
       {inFigma && <ResizeHandle onResize={(width, height) => sendToMain({ type: 'resize', width, height })} />}
 

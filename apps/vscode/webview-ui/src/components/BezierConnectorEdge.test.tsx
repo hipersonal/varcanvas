@@ -94,3 +94,19 @@ describe('a connector on a loop', () => {
     expect(container.querySelector('title')).toBeNull();
   });
 });
+
+describe('a connector while the @import chains are shown', () => {
+  const stroke = (container: HTMLElement) => (container.querySelector('path.react-flow__edge-path') as SVGPathElement).style.stroke;
+
+  it('steps back, and comes forward under the pointer', () => {
+    const { container } = connector({ muted: true });
+    expect(stroke(container)).toBe('var(--edge-stroke-muted)');
+    hover(container);
+    expect(stroke(container)).toBe('var(--edge-stroke-default)');
+  });
+
+  it('stays in the danger colour on a loop', () => {
+    const { container } = connector({ muted: true, loop: true });
+    expect(stroke(container)).toBe('var(--edge-stroke-loop)');
+  });
+});

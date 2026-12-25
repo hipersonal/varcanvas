@@ -1,0 +1,11 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "A connector's states that depend on what else is on the canvas. Component tier: references the semantic tier only, so it is themed through it.",
+  "edge": {
+    "stroke-muted": {
+      "$type": "color",
+      "$comment": "A token connector while the @import chains are shown.",
+      "$value": "{outline.connector-muted}"
+    }
+  }
+}

@@ -1,8 +1,8 @@
-// The Maximum zoom setting, shared by the VS Code webview and the Figma plugin.
+// The Maximum zoom preference, shared by the VS Code webview and the Figma plugin.
 //
 // A percentage, as the zoom controls show it. 100 is the default and the least: the
 // canvas draws at 100% when it opens and when a filter frames what is left, and
-// the setting is for going closer than that, not for stopping short of it.
+// the preference is for going closer than that, not for stopping short of it.
 
 export const MAX_ZOOM_DEFAULT = 100;
 export const MAX_ZOOM_MIN = 100;

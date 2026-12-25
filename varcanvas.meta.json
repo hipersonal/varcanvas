@@ -405,6 +405,7 @@
     "design-system/tokens/semantic/toolbar.json",
     "design-system/tokens/component/btn.json",
     "design-system/tokens/component/edge-btn.json",
+    "design-system/tokens/component/edge.json",
     "design-system/tokens/component/file-group.json",
     "design-system/tokens/component/modal.json",
     "design-system/tokens/component/set-member.json",

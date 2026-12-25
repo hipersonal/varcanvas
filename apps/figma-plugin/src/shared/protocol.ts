@@ -33,8 +33,8 @@ export function clampWindowSize(width: number, height: number): WindowSize {
   };
 }
 
-/** What was remembered of the settings, keeping only what is usable. Anything can be in storage. */
-export function restoreSettings(saved: unknown): Partial<PluginSettings> {
+/** What was remembered of the preferences, keeping only what is usable. Anything can be in storage. */
+export function restorePreferences(saved: unknown): Partial<PluginPreferences> {
   const s = saved as { maxZoom?: unknown } | null | undefined;
   return typeof s?.maxZoom === 'number' && Number.isFinite(s.maxZoom) && s.maxZoom > 0 ? { maxZoom: s.maxZoom } : {};
 }
@@ -119,10 +119,10 @@ export type Edit =
   | { kind: 'createModifier'; name: string; collection?: string; modifier: string };
 
 /**
- * What the person has chosen in Settings. Kept per user, on this machine (not in the file), so it
+ * What the person has chosen in Preferences. Kept per user, on this machine (not in the file), so it
  * follows them from file to file. The UI keeps each to its own limits; this is only the shape.
  */
-export interface PluginSettings {
+export interface PluginPreferences {
   /** Maximum zoom, in percent. */
   maxZoom: number;
 }
@@ -130,16 +130,16 @@ export interface PluginSettings {
 /** UI → main thread. */
 export type UiMessage =
   | { type: 'ready'; protocol: number }
-  /** The settings were changed; remember them. */
-  | { type: 'saveSettings'; settings: PluginSettings }
+  /** The preferences were changed; remember them. */
+  | { type: 'savePreferences'; preferences: PluginPreferences }
   | { type: 'resize'; width: number; height: number }
   | { type: 'close' }
   | { type: 'edit'; edit: Edit };
 
 /** Main thread → UI. */
 export type MainMessage =
-  /** `settings` is what was remembered, and what it holds of them; left out when nothing was. */
-  | { type: 'init'; protocol: number; pluginVersion: string; fileName: string; editorType: string; settings?: Partial<PluginSettings> }
+  /** `preferences` is what was remembered, and what it holds of them; left out when nothing was. */
+  | { type: 'init'; protocol: number; pluginVersion: string; fileName: string; editorType: string; preferences?: Partial<PluginPreferences> }
   /**
    * The file's variables as the token graph the canvas draws. Sent after `ready`. `generators` is how each
    * generated variable was made, by its CSS name; left out when none was.
@@ -158,7 +158,7 @@ export function isUiMessage(v: unknown): v is UiMessage {
   if (!isObject(v)) { return false; }
   switch (v.type) {
     case 'ready':  return typeof v.protocol === 'number';
-    case 'saveSettings': return isObject(v.settings) && isSize(v.settings.maxZoom);
+    case 'savePreferences': return isObject(v.preferences) && isSize(v.preferences.maxZoom);
     case 'resize': return isSize(v.width) && isSize(v.height);
     case 'close':  return true;
     case 'edit':   return isEdit(v.edit);
@@ -203,7 +203,7 @@ export function isMainMessage(v: unknown): v is MainMessage {
     case 'init':
       return typeof v.protocol === 'number' && typeof v.pluginVersion === 'string'
         && typeof v.fileName === 'string' && typeof v.editorType === 'string'
-        && (v.settings === undefined || isObject(v.settings));
+        && (v.preferences === undefined || isObject(v.preferences));
     case 'graph':      return isGraph(v.graph);
     case 'readFailed':
     case 'editFailed': return typeof v.message === 'string';

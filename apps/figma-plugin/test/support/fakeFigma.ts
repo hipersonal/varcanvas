@@ -345,8 +345,8 @@ export class FakeFigma {
   closed = false;
   /** Every size the router asked the host to remember. */
   readonly savedSizes: WindowSize[] = [];
-  /** What the plugin remembered of the settings, as `clientStorage` would hold it. */
-  savedSettings: unknown;
+  /** What the plugin remembered of the preferences, as `clientStorage` would hold it. */
+  savedPreferences: unknown;
   closePlugin(): void { this.closed = true; }
 
   // ── Time ─────────────────────────────────────────────────────────────────────
@@ -397,8 +397,8 @@ export class FakeFigma {
       post: (message: MainMessage) => this.ui.postMessage(message),
       resize: (w, h) => this.ui.resize(w, h),
       saveSize: size => this.savedSizes.push(size),
-      loadSettings: async () => this.savedSettings,
-      saveSettings: settings => { this.savedSettings = settings; },
+      loadPreferences: async () => this.savedPreferences,
+      savePreferences: preferences => { this.savedPreferences = preferences; },
       close: () => this.closePlugin(),
       fileName: () => this.root.name,
       editorType: () => this.editorType,

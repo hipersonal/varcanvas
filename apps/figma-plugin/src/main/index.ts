@@ -1,15 +1,18 @@
 // The plugin's entry point in Figma's sandbox. Opens the UI and hands every
 // message to the router; the logic lives in router.ts so it can be tested.
 
-import { COMMANDS, WINDOW_DEFAULT, initialWindowSize, type PluginSettings, type WindowSize } from '../shared/protocol';
+import { COMMANDS, WINDOW_DEFAULT, initialWindowSize, type PluginPreferences, type WindowSize } from '../shared/protocol';
 import { createRouter, type HostApi } from './router';
 import { asReader, asWriter } from './variables/api';
 import { readSnapshot } from './variables/readSnapshot';
 
 /** Where the window's size is kept: per user, on this machine, no permission needed. */
 const SIZE_KEY = 'windowSize';
-/** Where the settings are kept: the same place, for the same reason. */
-const SETTINGS_KEY = 'settings';
+/**
+ * Where the preferences are kept: the same place, for the same reason. The key is from when they were
+ * called settings, and stays, so what people have already chosen is still found.
+ */
+const PREFERENCES_KEY = 'settings';
 /** A drag asks for a new size many times a second; only where it settles is written. */
 const SAVE_AFTER_MS = 250;
 let saveTimer: ReturnType<typeof setTimeout> | undefined;
@@ -21,10 +24,10 @@ const host: HostApi = {
     if (saveTimer !== undefined) { clearTimeout(saveTimer); }
     saveTimer = setTimeout(() => { void figma.clientStorage.setAsync(SIZE_KEY, size); }, SAVE_AFTER_MS);
   },
-  loadSettings: async () => {
-    try { return await figma.clientStorage.getAsync(SETTINGS_KEY); } catch { return undefined; }   // storage unavailable: the defaults
+  loadPreferences: async () => {
+    try { return await figma.clientStorage.getAsync(PREFERENCES_KEY); } catch { return undefined; }   // storage unavailable: the defaults
   },
-  saveSettings: (settings: PluginSettings) => { void figma.clientStorage.setAsync(SETTINGS_KEY, settings); },
+  savePreferences: (preferences: PluginPreferences) => { void figma.clientStorage.setAsync(PREFERENCES_KEY, preferences); },
   close:      () => figma.closePlugin(),
   fileName:   () => figma.root.name,
   editorType: () => figma.editorType,

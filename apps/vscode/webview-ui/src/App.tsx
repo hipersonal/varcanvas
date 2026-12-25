@@ -46,9 +46,9 @@ import { ColourEditModal, type ColourEditTarget } from './components/ColourEditM
 import { isValidColor, toHex, type RampStep } from './utils/color';
 import { CATEGORIES, categoryCounts, categoryOfSet, categoryOfToken, inAnyCategory, nextCategorySelection, type CategoryId } from './utils/categories';
 import { useSidebarLayout } from './utils/sidebarLayout';
-import { clampMaxZoom, maxZoomScale } from './utils/zoomSetting';
+import { clampMaxZoom, maxZoomScale } from './utils/zoomPreference';
 import { ClampZoom } from './components/ClampZoom';
-import { SettingsModal } from './components/SettingsModal';
+import { PreferencesModal } from './components/PreferencesModal';
 import { sidebarCopy } from './utils/sidebarCopy';
 import { REMAP_CATEGORIES, type RemapCategory } from '../../src/lib/remap';
 import { SpacingScaleModal, type SpacingRegenerateTarget } from './components/SpacingScaleModal';
@@ -359,14 +359,14 @@ const TRANSLATE_EXTENT_Y  = COL_LABEL_Y - EDGE_GAP - 32;
 // VAR-31: how far a card must be dragged sideways before the gesture counts as
 // a tier change rather than a wobble while reordering. Below it the card stays
 // locked to its own column, so the common vertical drag is never hijacked.
-// Exposed in Settings because the right distance depends on pointer, zoom and
+// Exposed in Preferences because the right distance depends on pointer, zoom and
 // how wide the user has made their columns.
 const XDRAG_SNAP_DEFAULT = 100;   // px
 const XDRAG_SNAP_MIN     = 20;
 const XDRAG_SNAP_MAX     = 400;
 const XDRAG_SNAP_KEY     = 'varcanvas.xdragSnapTolerance';
 const MAX_ZOOM_KEY       = 'varcanvas.maxZoom';
-/** Settings: draw a token's variants (light/dark, themes, breakpoints) as one card (see utils/modeSets.ts). */
+/** Preferences: draw a token's variants (light/dark, themes, breakpoints) as one card (see utils/modeSets.ts). */
 const GROUP_MODES_KEY    = 'varcanvas.groupModes';
 
 /** Read the stored snap distance; storage can be unavailable or hold junk. */
@@ -929,7 +929,7 @@ export default function App() {
   // VAR-172: draw the @import chains between file groups, and whether there are any to draw.
   const [showImportChains, setShowImportChains] = useState(false);
   const [importChainsAvailable, setImportChainsAvailable] = useState(false);
-  // A token's light and dark values as one card with two members, or a card each (Settings).
+  // A token's light and dark values as one card with two members, or a card each (Preferences).
   const [groupModes, setGroupModes] = useState(readGroupModes);
   useEffect(() => {
     try { localStorage.setItem(GROUP_MODES_KEY, String(groupModes)); } catch { /* no storage */ }
@@ -1105,7 +1105,7 @@ export default function App() {
   const theme = themeMode === 'system' ? (sysDark ? 'dark' : 'light') : themeMode;
 
   // Modals
-  const [settingsOpen,     setSettingsOpen]     = useState(false);
+  const [preferencesOpen,     setPreferencesOpen]     = useState(false);
   // VAR-31: drag resistance before a sideways drag re-tiers a token.
   const [snapTolerance,    setSnapTolerance]    = useState<number>(readSnapTolerance);
   // Maximum zoom, in percent. Kept like the snap distance: in the webview's own storage.
@@ -1148,6 +1148,12 @@ export default function App() {
   const [sourceMode,       setSourceMode]       = useState<SourceOfTruth | null>(
     () => isVsCodeHost ? null : (localStorage.getItem(SETUP_LS_KEY) as SourceOfTruth | null),
   );
+  // Stealth mode is the project's, kept by the extension in the sidecar; the dev host has nowhere to keep it.
+  const [stealth, setStealth] = useState(false);
+  const changeStealth = useCallback((on: boolean) => {
+    setStealth(on);
+    vscode?.postMessage({ type: 'setStealthMode', on });
+  }, []);
   // TOK-6: create-new dropdown anchored at the clicked [+] button.
   const [newTokenMenu,     setNewTokenMenu]     = useState<{ x: number; y: number; level: number } | null>(null);
 
@@ -1454,6 +1460,7 @@ export default function App() {
         // Otherwise adopt the saved mode so the header button re-opens the
         // same dialog as project setup, pre-filled.
         setSourceMode((msg.sourceMode as SourceOfTruth | null) ?? null);
+        setStealth(msg.stealth === true);
         if (!msg.sourceMode) { setStartupOpen(true); }
       } else if (msg?.type === 'filesPicked') {
         setPickedFiles(msg.files as string[]);
@@ -3589,6 +3596,9 @@ export default function App() {
     chainedGroupsRef.current = chained;
     groupLayer.nodes = groupLayer.nodes.map(n => withChained(n, chained.has(n.id)));
 
+    // While the chains are on the canvas, the lines between tokens step back to let them read.
+    const muteTokenLines = showImportChains && chainEdges.length > 0;
+
     // Cards sit above every line; a file group's panel (its own z, below the lines) is left as it is.
     setNodes([
       ...(groupLayer.nodes as unknown as Node<TokenNodeData>[]),
@@ -3599,7 +3609,8 @@ export default function App() {
     ]);
     setEdges([
       ...buildEdges(filteredIndividualTokens, filteredCollections, tokenToCollectionId, handleDeleteEdge, collapsedComposites, drawnConverters, expandedCollections, drawnGenerators, foldedMap, graph.defaultTheme)
-        .map(e => (e.data?.converterId || e.data?.abridged ? e : { ...e, data: { ...e.data!, onBridge: handleBridgeEdge } })),
+        .map(e => (e.data?.converterId || e.data?.abridged ? e : { ...e, data: { ...e.data!, onBridge: handleBridgeEdge } }))
+        .map(e => (muteTokenLines ? { ...e, data: { ...e.data!, muted: true } } : e)),
       ...(showImportChains ? (chainEdges as unknown as Edge<EdgeData>[]) : []),
     ]);
   }, [
@@ -4881,7 +4892,7 @@ export default function App() {
         onClearChips={handleClearChips}
         themeMode={themeMode}
         onThemeModeChange={setThemeMode}
-        onSettingsClick={() => setSettingsOpen(true)}
+        onPreferencesClick={() => setPreferencesOpen(true)}
         onAddClick={e => handleNewToken(0, e)}
         onSetupClick={() => setStartupOpen(true)}
         onReloadClick={() => vscode?.postMessage({ type: 'reloadView' })}
@@ -5028,9 +5039,13 @@ export default function App() {
         open={startupOpen}
         theme={theme}
         currentSource={sourceMode}
+        currentStealth={stealth}
         onClose={() => setStartupOpen(false)}
-        onSubmit={(source: SourceOfTruth) => {
-          vscode?.postMessage({ type: 'setSourceOfTruth', source });
+        onSubmit={(source, stealthOn) => {
+          // First: a stylesheet made from scratch below is written with or without its comment.
+          if (stealthOn !== stealth) { changeStealth(stealthOn); }
+          // Choosing the source again re-reads the whole project, so not when it is the same one.
+          if (source !== sourceMode) { vscode?.postMessage({ type: 'setSourceOfTruth', source }); }
           // SPIKE01: "from scratch" scaffolds a fresh token stylesheet and
           // registers it as the write-back target. Only on the very first
           // run — re-running project setup must not clobber the existing
@@ -5046,14 +5061,15 @@ export default function App() {
         }}
       />
 
-      <SettingsModal
-        open={settingsOpen}
-        onClose={() => setSettingsOpen(false)}
+      <PreferencesModal
+        open={preferencesOpen}
+        onClose={() => setPreferencesOpen(false)}
         theme={theme}
         maxZoom={maxZoom}
         onMaxZoomChange={setMaxZoom}
         snap={{ value: snapTolerance, min: XDRAG_SNAP_MIN, max: XDRAG_SNAP_MAX, onChange: setSnapTolerance }}
         groupModes={{ checked: groupModes, onChange: setGroupModes }}
+        stealth={{ checked: stealth, onChange: changeStealth }}
       />
 
       {/* ── Generate / Regenerate Shades Set modal (TOK-6 / TOK-28) ─── */}

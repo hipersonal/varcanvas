@@ -36,6 +36,7 @@ export type { DropdownGroup, DropdownOption }       from './DropdownInput';
 export { Modal, ModalFooter }                       from './Modal';
 
 export { CssFunctionModal }                         from './CssFunctionModal';
+export { CheckField }                               from './CheckField';
 export { StartupModal }                             from './StartupModal';
 export type { SourceOfTruth }                       from './StartupModal';
 

@@ -75,7 +75,7 @@ export function CssFunctionModal({ open, onClose, theme = 'light', taken, onCrea
         </>
       }
     >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-13)', padding: 'var(--modal-padding)' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-13)', padding: 'var(--spacing-8)' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           <FieldLabel>{copy.functionLabel}</FieldLabel>
           <SegmentedControl<CssFunctionName> label={copy.functionLabel} options={[...CSS_FUNCTIONS]} value={f.fn} onChange={fn => setF(fresh(fn))} format={fn => `${fn}()`} />

@@ -21,6 +21,8 @@ export type EdgeData = {
   inherited?: boolean;
   /** Part of a converter on a loop (its output feeds its own input): drawn in the danger colour, whatever its state. */
   loop?: boolean;
+  /** Stepped back while the @import chains are shown, until hovered or selected. */
+  muted?: boolean;
 };
 
 export function BezierConnectorEdge({
@@ -67,7 +69,9 @@ export function BezierConnectorEdge({
   // Inline styles override React Flow's own CSS cascade — guarantees visibility
   // and wires thickness directly to the two edge-width design tokens.
   // A loop keeps its colour when selected: the width says it is selected, the colour what is wrong.
-  const strokeColor  = data?.loop ? 'var(--edge-stroke-loop)' : selected ? 'var(--edge-stroke-selected)' : 'var(--edge-stroke-default)';
+  const muted        = !!data?.muted && !selected && !hovered;
+  const strokeColor  = data?.loop ? 'var(--edge-stroke-loop)' : selected ? 'var(--edge-stroke-selected)'
+    : muted ? 'var(--edge-stroke-muted)' : 'var(--edge-stroke-default)';
   const strokeWidth  = selected ? 'var(--edge-stroke-width-selected)' : 'var(--edge-stroke-width-default)';
   // An inherited line stays dotted when hovered or selected: that is what it says.
   const strokeDash   = data?.inherited ? 'var(--edge-stroke-dasharray-inherited)'
@@ -86,7 +90,7 @@ export function BezierConnectorEdge({
           strokeWidth,
           strokeDasharray:  strokeDash,
           animation:        strokeAnim,
-          ...(data?.faded && !selected && !hovered ? { opacity: 0.25 } : {}),
+          ...(data?.faded && !muted && !selected && !hovered ? { opacity: 0.25 } : {}),
         }}
         onMouseEnter={enter}
         onMouseLeave={() => setHovered(false)}

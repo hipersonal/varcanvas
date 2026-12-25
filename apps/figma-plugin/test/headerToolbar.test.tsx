@@ -28,11 +28,11 @@ const faint = (name: string) => (document.querySelector(`[data-id="${name}"]`) a
 const card = (name: string) => document.querySelector(`[data-id="${name}"]`) as HTMLElement;
 
 describe('the header', () => {
-  it('has the brand, the search, add, help, settings and the theme switch, and no setup or reload', async () => {
+  it('has the brand, the search, add, help, preferences and the theme switch, and no setup or reload', async () => {
     await open();
     expect(screen.getByText(/var\(anvas/i)).toBeInTheDocument();
     expect(screen.getByRole('textbox', { name: /filter tokens by name/i })).toBeInTheDocument();
-    for (const title of ['Add token', 'Help', 'Settings', 'System theme', 'Dark mode', 'Light mode']) { expect(screen.getByTitle(title)).toBeInTheDocument(); }
+    for (const title of ['Add token', 'Help', 'Preferences', 'System theme', 'Dark mode', 'Light mode']) { expect(screen.getByTitle(title)).toBeInTheDocument(); }
     for (const title of ['Project setup', 'Reload view']) { expect(screen.queryByTitle(title)).toBeNull(); }
   });
 

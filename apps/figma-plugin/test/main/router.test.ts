@@ -8,7 +8,7 @@ import { loadVarcanvasSubset } from '../support/fixtures';
 const send = (raw: unknown, host: HostApi, version: string) => createRouter(host, version).handle(raw);
 
 const fakeHost = (over: Partial<HostApi> = {}): HostApi => ({
-  post: vi.fn(), resize: vi.fn(), saveSize: vi.fn(), close: vi.fn(), loadSettings: vi.fn(async () => undefined), saveSettings: vi.fn(),
+  post: vi.fn(), resize: vi.fn(), saveSize: vi.fn(), close: vi.fn(), loadPreferences: vi.fn(async () => undefined), savePreferences: vi.fn(),
   fileName: () => 'Design System', editorType: () => 'figma',
   readVariables: async () => ({ collections: [], variables: [] }),
   every: () => () => {},
@@ -25,21 +25,21 @@ describe('createRouter', () => {
     });
   });
 
-  it('hands the remembered settings over with init, keeping only what is usable', async () => {
-    const host = fakeHost({ loadSettings: async () => ({ maxZoom: 250, junk: true }) });
+  it('hands the remembered preferences over with init, keeping only what is usable', async () => {
+    const host = fakeHost({ loadPreferences: async () => ({ maxZoom: 250, junk: true }) });
     await send({ type: 'ready', protocol: 1 }, host, 'v');
-    expect(host.post).toHaveBeenCalledWith(expect.objectContaining({ type: 'init', settings: { maxZoom: 250 } }));
-    const bad = fakeHost({ loadSettings: async () => ({ maxZoom: 'big' }) });
+    expect(host.post).toHaveBeenCalledWith(expect.objectContaining({ type: 'init', preferences: { maxZoom: 250 } }));
+    const bad = fakeHost({ loadPreferences: async () => ({ maxZoom: 'big' }) });
     await send({ type: 'ready', protocol: 1 }, bad, 'v');
-    expect(bad.post).toHaveBeenCalledWith(expect.not.objectContaining({ settings: expect.anything() }));
+    expect(bad.post).toHaveBeenCalledWith(expect.not.objectContaining({ preferences: expect.anything() }));
   });
 
-  it('remembers the settings it is sent', async () => {
+  it('remembers the preferences it is sent', async () => {
     const host = fakeHost();
-    await send({ type: 'saveSettings', settings: { maxZoom: 300 } }, host, 'v');
-    expect(host.saveSettings).toHaveBeenCalledWith({ maxZoom: 300 });
-    await send({ type: 'saveSettings', settings: { maxZoom: 'a lot' } }, host, 'v');
-    expect(host.saveSettings).toHaveBeenCalledTimes(1);
+    await send({ type: 'savePreferences', preferences: { maxZoom: 300 } }, host, 'v');
+    expect(host.savePreferences).toHaveBeenCalledWith({ maxZoom: 300 });
+    await send({ type: 'savePreferences', preferences: { maxZoom: 'a lot' } }, host, 'v');
+    expect(host.savePreferences).toHaveBeenCalledTimes(1);
   });
 
   it('resizes the window within limits, so a bad message cannot make it unusable', async () => {

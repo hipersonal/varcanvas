@@ -67,7 +67,7 @@ Compare with the frames `Plugin Mockup - No Collections`, `Plugin Mockup - No Va
 
 ## Header and toolbar
 
-- [ ] The header has the brand, the search, **+**, **?** and the System / Dark / Light switch. No Settings, Project setup or Reload button.
+- [ ] The header has the brand, the search, **+**, Preferences, **?** and the System / Dark / Light switch. No Project setup or Reload button.
 - [ ] **+** opens the new-variable dialog; in a file with no collections it opens the new-collection dialog instead.
 - [ ] **?** opens "How it works"; **Got it** and the × close it.
 - [ ] The switch overrides Figma's theme for the plugin; **System** follows Figma again (change Figma's theme while it is on System).
@@ -105,8 +105,8 @@ Compare with the frames `Plugin Mockup - No Collections`, `Plugin Mockup - No Va
 - [ ] Select a set's card: the panel lists its members; no File.
 - [ ] The grip on the panel's left edge resizes it; the chevron collapses it; × closes it until another card is selected.
 
-## Settings
-- [ ] The settings button in the header opens the Settings panel, with Maximum zoom at 100% on a fresh install. At 100% the + zoom control is disabled once the view is at 100%; at 200% it stops at 200%.
+## Preferences
+- [ ] The Preferences button in the header opens the Preferences panel, with Maximum zoom at 100% on a fresh install. At 100% the + zoom control is disabled once the view is at 100%; at 200% it stops at 200%.
 - [ ] Raise Maximum zoom, close the plugin, reopen it (in this file and in another): the value is as left. It is per user, not per file.
 - [ ] Lower Maximum zoom while zoomed in past the new limit: the view eases back to the limit.
 - [ ] Typing a value (say 250) in the field works digit by digit; out-of-range values settle on the nearest limit when the field is left.

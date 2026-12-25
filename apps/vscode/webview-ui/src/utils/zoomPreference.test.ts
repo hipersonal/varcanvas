@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clampMaxZoom, maxZoomScale, MAX_ZOOM_DEFAULT, MAX_ZOOM_MAX, MAX_ZOOM_MIN } from './zoomSetting';
+import { clampMaxZoom, maxZoomScale, MAX_ZOOM_DEFAULT, MAX_ZOOM_MAX, MAX_ZOOM_MIN } from './zoomPreference';
 
 describe('clampMaxZoom', () => {
   it('defaults to 100%, which is also the least', () => {

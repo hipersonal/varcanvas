@@ -191,7 +191,7 @@ describe('FakeFigma — the router against its host', () => {
     const router = createRouter(f.hostApi(), '9.9.9');
     f.ui.onmessage = m => { void router.handle(m); };
     f.ui.receive({ type: 'ready', protocol: 1 });
-    // The remembered settings are read before it answers.
+    // The remembered preferences are read before it answers.
     await vi.waitFor(() => expect(f.ui.posted[0]).toEqual({ type: 'init', protocol: 1, pluginVersion: '9.9.9', fileName: 'My file', editorType: 'figma' }));
     f.ui.receive({ type: 'resize', width: 1000, height: 700 });
     expect(f.ui.size).toEqual({ width: 1000, height: 700 });

@@ -20,7 +20,7 @@ interface Props {
   themeMode: ThemeMode;
   onThemeModeChange: (mode: ThemeMode) => void;
   /** Each button below is drawn only when it has something to do, so a host leaves out what it does not have. */
-  onSettingsClick?: () => void;
+  onPreferencesClick?: () => void;
   onAddClick?: (e: React.MouseEvent) => void;
   /** Keeps the + drawn but off, for a host that cannot create anything right now (the plugin's preview outside Figma). */
   addDisabled?: boolean;
@@ -33,7 +33,7 @@ interface Props {
 
 export function Header({
   id, searchQuery, onSearchChange, searchChips = [], onRemoveChip, onPopChip, onClearChips,
-  themeMode, onThemeModeChange, onSettingsClick, onAddClick, addDisabled, onHelpClick, onSetupClick, onReloadClick,
+  themeMode, onThemeModeChange, onPreferencesClick, onAddClick, addDisabled, onHelpClick, onSetupClick, onReloadClick,
 }: Props) {
   return (
     <header id={id} style={{
@@ -118,8 +118,8 @@ export function Header({
         {onAddClick && (
           <Button variant="primary" disabled={addDisabled} title="Add token" ariaLabel="Add token" onClick={onAddClick} leadingIcon={<Plus />} />
         )}
-        {onSettingsClick && (
-          <HeaderIconBtn title="Settings" onClick={onSettingsClick}>
+        {onPreferencesClick && (
+          <HeaderIconBtn title="Preferences" onClick={onPreferencesClick}>
             <SlidersHorizontal size={14} strokeWidth={1.5} />
           </HeaderIconBtn>
         )}

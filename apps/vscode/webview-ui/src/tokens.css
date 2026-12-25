@@ -316,6 +316,7 @@
   --outline-subdued: var(--shade-neutral-200);
   --outline-selected: var(--outline-connector-selected);
   --outline-connector: var(--black-alpha-100);
+  --outline-connector-muted: var(--black-alpha-50);
   --border-sample: var(--shade-neutral-600);
   --transparent-10-black: var(--black-alpha-100);
   --overlay-scrim: var(--alpha-white-500);
@@ -349,7 +350,7 @@
   --file-group-panel-bg-hover: var(--color-brand-alpha-50);
   --file-group-panel-shadow: inset 0px 2px 4px 0px var(--black-alpha-200);
   --file-group-card-shadow: 0px 1px 2px 0px var(--black-alpha-600);
-  --modal-padding: var(--spacing-8);
+  --modal-padding: var(--spacing-21);
   --set-member-swatch-opacity-disabled: var(--opacity-disabled);
   --tooltip-text: var(--toast-text);
   --tooltip-shadow: var(--shadow-modal);
@@ -361,6 +362,7 @@
   --column-header-path: var(--color-action-primary);
   --edge-stroke-default: var(--outline-connector);
   --edge-stroke-loop: var(--color-action-danger);
+  --edge-stroke-muted: var(--outline-connector-muted);
   --handle-target-bg: var(--color-action-primary);
   --handle-source-border: var(--color-action-primary);
   --header-search-bg: var(--surface-workspace-level);
@@ -473,6 +475,7 @@
   --outline-subdued: var(--shade-neutral-800);
   --outline-selected: var(--shade-brand-100);
   --outline-connector: var(--shade-neutral-700);
+  --outline-connector-muted: var(--alpha-white-50);
   --outline-connector-selected: var(--shade-brand-50);
   --border-sample: var(--shade-neutral-400);
   --transparent-10-light: var(--black-alpha-300);
@@ -510,6 +513,7 @@
   --tooltip-bg: var(--toast-bg);
   --edge-stroke-default: var(--outline-connector);
   --edge-stroke-selected: var(--outline-connector-selected);
+  --edge-stroke-muted: var(--outline-connector-muted);
   --handle-source-bg-idle: var(--shade-neutral-500);
   --minimap-bg: var(--surface-minimap);
   --minimap-border: var(--outline-default);

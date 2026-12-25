@@ -897,7 +897,7 @@ export function KitchenSink() {
                 <IconButton ariaLabel="View"     icon={<Eye     size={14} strokeWidth={1.75} />} />
                 <IconButton ariaLabel="Hide"     icon={<EyeOff  size={14} strokeWidth={1.75} />} active />
                 <IconButton ariaLabel="Favourite" icon={<Star   size={14} strokeWidth={1.75} />} active={iconActive} onClick={() => setIconActive(v => !v)} />
-                <IconButton ariaLabel="Settings" icon={<Settings size={14} strokeWidth={1.5} />} />
+                <IconButton ariaLabel="Preferences" icon={<Settings size={14} strokeWidth={1.5} />} />
               </div>
             </Specimen>
 
@@ -1249,9 +1249,9 @@ export function KitchenSink() {
                 <Button variant="primary" onClick={() => setModalDarkOpen(true)}>
                   Open Modal (dark)
                 </Button>
-                <Modal title="Settings" open={modalDarkOpen} onClose={() => setModalDarkOpen(false)} theme="dark">
+                <Modal title="Preferences" open={modalDarkOpen} onClose={() => setModalDarkOpen(false)} theme="dark">
                   <div style={{ fontFamily: 'Inter, sans-serif', fontSize: 14, color: '#f6f6f7' }}>
-                    Settings modal in dark theme. Body content area.
+                    Preferences modal in dark theme. Body content area.
                   </div>
                 </Modal>
               </div>

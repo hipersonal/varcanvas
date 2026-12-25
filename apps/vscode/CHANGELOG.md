@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Stealth mode, in the setup dialog and in Preferences: no comments written in your files, and `varcanvas.meta.json` added to `.gitignore`.
+- Settings are now called Preferences.
+- More room around the content of dialogs.
+
 ## 0.9.91
 
 First public release.

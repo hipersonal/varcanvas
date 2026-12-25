@@ -152,9 +152,9 @@ export function FilesManagerModal({
         </>
       }
     >
-      <div id="ta-files-manager" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--modal-padding)' }}>
+      <div id="ta-files-manager" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-8)' }}>
         {/* ── Toolbar ─────────────────────────────────────────── */}
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--modal-padding)' }}>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--spacing-8)' }}>
           <IconButton
             id="ta-files-manager-filter-empty"
             ariaLabel={hideEmpty ? 'Show all files' : 'Hide files that have no tokens'}

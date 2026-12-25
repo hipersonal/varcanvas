@@ -5,7 +5,7 @@
 //
 // It is still one token: the card's id is the token's name, so selecting, pinning,
 // dragging and the context menu work as on a token card. Grouping is a view choice
-// (Settings, "Group variants into one card"); turned off, the same token is drawn
+// (Preferences, "Group variants into one card"); turned off, the same token is drawn
 // as a card per variant again (see utils/modeSets.ts).
 //
 // Header signifier: a colour shows two overlapping samples, the variant the canvas

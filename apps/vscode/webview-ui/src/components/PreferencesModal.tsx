@@ -1,15 +1,18 @@
 import { useState } from 'react';
+import { CheckField } from './CheckField';
 import { Modal, ModalFooter } from './Modal';
 import { modeSetCopy } from '../utils/modeSetCopy';
-import { settingsCopy } from '../utils/settingsCopy';
-import { MAX_ZOOM_MAX, MAX_ZOOM_MIN, MAX_ZOOM_STEP } from '../utils/zoomSetting';
+import { preferencesCopy } from '../utils/preferencesCopy';
+import { MAX_ZOOM_MAX, MAX_ZOOM_MIN, MAX_ZOOM_STEP } from '../utils/zoomPreference';
 
-interface RangeSetting {
+interface RangePreference {
   value: number;
   min: number;
   max: number;
   onChange: (value: number) => void;
 }
+
+interface CheckPreference { checked: boolean; onChange: (checked: boolean) => void }
 
 interface Props {
   open: boolean;
@@ -19,9 +22,11 @@ interface Props {
   maxZoom: number;
   onMaxZoomChange: (percent: number) => void;
   /** VAR-31: how hard a drag must pull sideways to re-tier a token. Only the VS Code app drags tokens between tiers. */
-  snap?: RangeSetting;
+  snap?: RangePreference;
   /** Show a token's variants as one card. Only the VS Code app has variants to group. */
-  groupModes?: { checked: boolean; onChange: (checked: boolean) => void };
+  groupModes?: CheckPreference;
+  /** No comments in the code, and the sidecar in .gitignore. Only the VS Code app writes files. */
+  stealth?: CheckPreference;
 }
 
 const labelStyle = { fontSize: 13, fontWeight: 600, color: 'var(--text-primary)' } as const;
@@ -34,7 +39,7 @@ const hintStyle = { margin: 0, fontSize: 12, lineHeight: 1.5, color: 'var(--text
  */
 function RangeField({ id, label, ariaLabel, unit, hint, step, value, min, max, onChange }: {
   id: string; label: string; ariaLabel: string; unit: string; hint: string; step: number;
-} & RangeSetting) {
+} & RangePreference) {
   const [draft, setDraft] = useState<string | null>(null);
   const asNumber = (text: string) => (text.trim() === '' ? NaN : Number(text));
   const settle = () => {
@@ -93,22 +98,22 @@ const sectionBreak = {
   marginTop: 'var(--spacing-13)', paddingTop: 'var(--spacing-13)', borderTop: '1px solid var(--outline-default)',
 } as const;
 
-/** The Settings panel of the VS Code app and of the Figma plugin: one component, the settings each app has. */
-export function SettingsModal({ open, onClose, theme, maxZoom, onMaxZoomChange, snap, groupModes }: Props) {
+/** The Preferences panel of the VS Code app and of the Figma plugin: one component, the preferences each app has. */
+export function PreferencesModal({ open, onClose, theme, maxZoom, onMaxZoomChange, snap, groupModes, stealth }: Props) {
   return (
     <Modal
-      title={settingsCopy.title}
+      title={preferencesCopy.title}
       open={open}
       onClose={onClose}
       {...(theme ? { theme } : {})}
       footer={<ModalFooter onCancel={onClose} onConfirm={onClose} />}
     >
       <RangeField
-        id="setting-max-zoom"
-        label={settingsCopy.maxZoom.label}
-        ariaLabel={settingsCopy.maxZoom.ariaLabel}
-        unit={settingsCopy.maxZoom.unit}
-        hint={settingsCopy.maxZoom.hint}
+        id="preference-max-zoom"
+        label={preferencesCopy.maxZoom.label}
+        ariaLabel={preferencesCopy.maxZoom.ariaLabel}
+        unit={preferencesCopy.maxZoom.unit}
+        hint={preferencesCopy.maxZoom.hint}
         step={MAX_ZOOM_STEP}
         value={maxZoom}
         min={MAX_ZOOM_MIN}
@@ -119,11 +124,11 @@ export function SettingsModal({ open, onClose, theme, maxZoom, onMaxZoomChange, 
       {snap && (
         <div style={sectionBreak}>
           <RangeField
-            id="setting-xdrag-snap"
-            label={settingsCopy.snap.label}
-            ariaLabel={settingsCopy.snap.ariaLabel}
-            unit={settingsCopy.snap.unit}
-            hint={settingsCopy.snap.hint}
+            id="preference-xdrag-snap"
+            label={preferencesCopy.snap.label}
+            ariaLabel={preferencesCopy.snap.ariaLabel}
+            unit={preferencesCopy.snap.unit}
+            hint={preferencesCopy.snap.hint}
             step={10}
             {...snap}
           />
@@ -132,20 +137,18 @@ export function SettingsModal({ open, onClose, theme, maxZoom, onMaxZoomChange, 
 
       {groupModes && (
         <div style={sectionBreak}>
-          <label
-            htmlFor="setting-group-modes"
-            style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-8)', ...labelStyle, cursor: 'pointer' }}
-          >
-            <input
-              id="setting-group-modes"
-              type="checkbox"
-              checked={groupModes.checked}
-              onChange={e => groupModes.onChange(e.target.checked)}
-              style={{ margin: 0, accentColor: 'var(--seed-primary)' }}
-            />
-            {modeSetCopy.setting}
-          </label>
-          <p style={hintStyle}>{modeSetCopy.settingHint}</p>
+          <CheckField
+            id="preference-group-modes"
+            label={modeSetCopy.preference}
+            hint={modeSetCopy.preferenceHint}
+            {...groupModes}
+          />
+        </div>
+      )}
+
+      {stealth && (
+        <div style={sectionBreak}>
+          <CheckField id="preference-stealth" label={preferencesCopy.stealth.label} hint={preferencesCopy.stealth.hint} {...stealth} />
         </div>
       )}
     </Modal>

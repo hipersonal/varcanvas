@@ -26,6 +26,11 @@
       "$comment": "A Bezier connector between two cards. Read through edge.stroke-default.",
       "$value": "{black-alpha.100}"
     },
+    "connector-muted": {
+      "$type": "color",
+      "$comment": "A connector that steps back while another kind of line is being read. Read through edge.stroke-muted.",
+      "$value": "{black-alpha.50}"
+    },
     "connector-selected": {
       "$type": "color",
       "$comment": "A selected connector. Read through edge.stroke-selected; the light outline.selected is this too.",

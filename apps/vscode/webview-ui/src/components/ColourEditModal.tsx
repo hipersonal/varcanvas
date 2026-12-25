@@ -123,7 +123,7 @@ export function ColourEditModal({ open, onClose, theme = 'light', token, onApply
           }}>
             {alpha < 1 ? `Opacity ${Math.round(alpha * 100)}% is kept.` : ''}
           </span>
-          <div style={{ display: 'flex', gap: 'var(--modal-padding)', flexShrink: 0 }}>
+          <div style={{ display: 'flex', gap: 'var(--spacing-8)', flexShrink: 0 }}>
             <Button variant="secondary" onClick={onClose} style={{ padding: '0 var(--spacing-16)' }}>
               Cancel
             </Button>

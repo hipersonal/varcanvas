@@ -4,7 +4,9 @@
 import { useEffect, useState } from 'react';
 import { Modal } from './Modal';
 import { Button } from './Button';
+import { CheckField } from './CheckField';
 import { LargeButton } from './LargeButton';
+import { preferencesCopy } from '../utils/preferencesCopy';
 
 export type SourceOfTruth = 'scratch' | 'css' | 'json' | 'scss';
 
@@ -47,7 +49,8 @@ const OPTIONS: Option[] = [
 interface Props {
   open:      boolean;
   onClose:   () => void;
-  onSubmit:  (source: SourceOfTruth) => void;
+  /** The choices as they stand, changed or not. */
+  onSubmit:  (source: SourceOfTruth, stealth: boolean) => void;
   theme?:    'light' | 'dark';
   /**
    * The project's saved source of truth. Absent on the very first run (the
@@ -56,19 +59,22 @@ interface Props {
    * the saved choice pre-selected.
    */
   currentSource?: SourceOfTruth | null;
+  /** Whether stealth mode is on for the project; it is also in Preferences. */
+  currentStealth?: boolean;
 }
 
-export function StartupModal({ open, onClose, onSubmit, theme, currentSource }: Props) {
+export function StartupModal({ open, onClose, onSubmit, theme, currentSource, currentStealth = false }: Props) {
   const isFirstRun = !currentSource;
   const [selected, setSelected] = useState<SourceOfTruth | null>(currentSource ?? null);
+  const [stealth, setStealth] = useState(currentStealth);
 
   // Re-sync the pre-selection whenever the modal re-opens, so re-entering
   // project setup always starts from what is actually saved.
   useEffect(() => {
-    if (open) { setSelected(currentSource ?? null); }
-  }, [open, currentSource]);
+    if (open) { setSelected(currentSource ?? null); setStealth(currentStealth); }
+  }, [open, currentSource, currentStealth]);
 
-  const unchanged = selected === currentSource;
+  const unchanged = selected === currentSource && stealth === currentStealth;
 
   return (
     <Modal
@@ -84,7 +90,7 @@ export function StartupModal({ open, onClose, onSubmit, theme, currentSource }: 
             Cancel
           </Button>
           <Button variant="primary" disabled={!selected || unchanged}
-            onClick={() => selected && onSubmit(selected)}
+            onClick={() => selected && onSubmit(selected, stealth)}
             style={{ padding: '0 var(--spacing-16)' }}>
             {isFirstRun ? 'Submit' : 'Save changes'}
           </Button>
@@ -110,6 +116,16 @@ export function StartupModal({ open, onClose, onSubmit, theme, currentSource }: 
               onClick={() => setSelected(option.id)}
             />
           ))}
+        </div>
+
+        <div style={{ paddingTop: 'var(--spacing-16)', borderTop: '1px solid var(--outline-default)' }}>
+          <CheckField
+            id="setup-stealth"
+            label={preferencesCopy.stealth.label}
+            hint={preferencesCopy.stealth.hint}
+            checked={stealth}
+            onChange={setStealth}
+          />
         </div>
       </div>
     </Modal>

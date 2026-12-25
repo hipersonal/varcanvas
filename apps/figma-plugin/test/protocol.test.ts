@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  clampWindowSize, COMMANDS, initialWindowSize, isMainMessage, isUiMessage, PROTOCOL_VERSION, restoreSettings, restoreWindowSize, WINDOW_DEFAULT, WINDOW_LIMITS,
+  clampWindowSize, COMMANDS, initialWindowSize, isMainMessage, isUiMessage, PROTOCOL_VERSION, restorePreferences, restoreWindowSize, WINDOW_DEFAULT, WINDOW_LIMITS,
 } from '../src/shared/protocol';
 
 describe('isUiMessage', () => {
@@ -8,12 +8,12 @@ describe('isUiMessage', () => {
     expect(isUiMessage({ type: 'ready', protocol: PROTOCOL_VERSION })).toBe(true);
     expect(isUiMessage({ type: 'resize', width: 800, height: 600 })).toBe(true);
     expect(isUiMessage({ type: 'close' })).toBe(true);
-    expect(isUiMessage({ type: 'saveSettings', settings: { maxZoom: 200 } })).toBe(true);
+    expect(isUiMessage({ type: 'savePreferences', preferences: { maxZoom: 200 } })).toBe(true);
   });
 
-  it('rejects settings that are not a usable number', () => {
-    for (const settings of [undefined, null, {}, { maxZoom: '200' }, { maxZoom: NaN }, { maxZoom: 0 }]) {
-      expect(isUiMessage({ type: 'saveSettings', settings })).toBe(false);
+  it('rejects preferences that are not a usable number', () => {
+    for (const preferences of [undefined, null, {}, { maxZoom: '200' }, { maxZoom: NaN }, { maxZoom: 0 }]) {
+      expect(isUiMessage({ type: 'savePreferences', preferences })).toBe(false);
     }
   });
 
@@ -106,12 +106,12 @@ describe('initialWindowSize', () => {
   });
 });
 
-describe('restoreSettings', () => {
-  it('keeps a usable maximum zoom', () => { expect(restoreSettings({ maxZoom: 300 })).toEqual({ maxZoom: 300 }); });
+describe('restorePreferences', () => {
+  it('keeps a usable maximum zoom', () => { expect(restorePreferences({ maxZoom: 300 })).toEqual({ maxZoom: 300 }); });
   it('drops what is not usable, and what it does not know', () => {
     for (const saved of [undefined, null, 'x', {}, { maxZoom: '300' }, { maxZoom: Infinity }, { maxZoom: -5 }]) {
-      expect(restoreSettings(saved)).toEqual({});
+      expect(restorePreferences(saved)).toEqual({});
     }
-    expect(restoreSettings({ maxZoom: 150, other: 1 })).toEqual({ maxZoom: 150 });
+    expect(restorePreferences({ maxZoom: 150, other: 1 })).toEqual({ maxZoom: 150 });
   });
 });

@@ -22,7 +22,7 @@ export async function run(): Promise<{ passed: number; failed: number; rows: Row
   let posted: MainMessage[] = [];
   const host: HostApi = {
     post: m => { posted.push(m); },
-    resize() {}, saveSize() {}, close() {}, loadSettings: async () => undefined, saveSettings() {},
+    resize() {}, saveSize() {}, close() {}, loadPreferences: async () => undefined, savePreferences() {},
     fileName: () => figma.root.name,
     editorType: () => figma.editorType,
     readVariables: () => readSnapshot(asReader(figma.variables)),

@@ -18,9 +18,9 @@ describe('Header — reload', () => {
 });
 
 describe('Header — buttons a host has no use for', () => {
-  it('draws Project setup, Reload, Add token and Settings only when they have something to do', () => {
+  it('draws Project setup, Reload, Add token and Preferences only when they have something to do', () => {
     header();
-    for (const title of ['Project setup', 'Reload view', 'Add token', 'Settings']) { expect(screen.queryByTitle(title)).toBeNull(); }
+    for (const title of ['Project setup', 'Reload view', 'Add token', 'Preferences']) { expect(screen.queryByTitle(title)).toBeNull(); }
     expect(screen.getByTitle('Help')).toBeInTheDocument();
   });
 

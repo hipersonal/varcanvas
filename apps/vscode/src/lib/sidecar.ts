@@ -17,7 +17,7 @@ export const KNOWN_SIDECAR_KEYS = [
   'fileOrder', 'fileOrderMethod', 'excludedFiles', 'extraFiles',
   'converters', 'dismissedConverters', 'columns', 'sidebarFilesHeight',
   'expandedCollections', 'collapsedComposites', 'collapsedFileGroups', 'activeVariants', 'pinnedTokens',
-  'unlinkedMembers',
+  'unlinkedMembers', 'stealthMode', 'gitignoreAdded',
 ] as const;
 
 const KNOWN = new Set<string>(KNOWN_SIDECAR_KEYS);

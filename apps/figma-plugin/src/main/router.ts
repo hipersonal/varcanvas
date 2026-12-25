@@ -4,8 +4,8 @@
 // be tested without Figma. `index.ts` is the only file that touches the real API.
 
 import {
-  PROTOCOL_VERSION, WINDOW_LIMITS, clampWindowSize, isUiMessage, restoreSettings,
-  type Edit, type MainMessage, type PluginSettings, type WindowSize,
+  PROTOCOL_VERSION, WINDOW_LIMITS, clampWindowSize, isUiMessage, restorePreferences,
+  type Edit, type MainMessage, type PluginPreferences, type WindowSize,
 } from '../shared/protocol';
 import type { VariableSnapshot } from '../shared/variableSnapshot';
 import { snapshotToGraph } from '../shared/variablesToGraph';
@@ -19,10 +19,10 @@ export interface HostApi {
   resize(width: number, height: number): void;
   /** Remember the size the window was left at, for next time. The host decides when to write it. */
   saveSize(size: WindowSize): void;
-  /** The settings as last remembered (anything can be in storage: see `restoreSettings`). */
-  loadSettings(): Promise<unknown>;
-  /** Remember the settings, for this user, for next time. */
-  saveSettings(settings: PluginSettings): void;
+  /** The preferences as last remembered (anything can be in storage: see `restorePreferences`). */
+  loadPreferences(): Promise<unknown>;
+  /** Remember the preferences, for this user, for next time. */
+  savePreferences(preferences: PluginPreferences): void;
   close(): void;
   fileName(): string;
   editorType(): string;
@@ -73,18 +73,18 @@ export function createRouter(host: HostApi, pluginVersion: string): Router {
     if (!isUiMessage(raw)) { return; }
     switch (raw.type) {
       case 'ready': {
-        const settings = restoreSettings(await host.loadSettings());
+        const preferences = restorePreferences(await host.loadPreferences());
         host.post({
           type: 'init', protocol: PROTOCOL_VERSION, pluginVersion,
           fileName: host.fileName(), editorType: host.editorType(),
-          ...(Object.keys(settings).length > 0 ? { settings } : {}),
+          ...(Object.keys(preferences).length > 0 ? { preferences } : {}),
         });
         // The graph, and from then on every change to it. Asking again (the UI reloaded) sends it again.
         await sync.start();
         return;
       }
-      case 'saveSettings':
-        host.saveSettings(raw.settings);
+      case 'savePreferences':
+        host.savePreferences(raw.preferences);
         return;
       case 'resize': {
         const size = clampWindowSize(raw.width, raw.height);

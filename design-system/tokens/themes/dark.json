@@ -27,6 +27,10 @@
       "$type": "color",
       "$value": "{shade-neutral.700}"
     },
+    "connector-muted": {
+      "$type": "color",
+      "$value": "{alpha-white.50}"
+    },
     "connector-selected": {
       "$type": "color",
       "$value": "{shade-brand.50}"
